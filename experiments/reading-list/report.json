@@ -1,0 +1,85 @@
+{
+  "spec": "gsp-report/0.1",
+  "package": {
+    "id": "example/reading-list",
+    "version": "0.1.0",
+    "snapshot": "sha256:9024f9312683182d199b3f03e148321e0ff457411d7559bfa2f526385ccb8870"
+  },
+  "configuration": {
+    "initial_filter": "all",
+    "confirm_removal": true
+  },
+  "target": {},
+  "environment": "Linux x86_64, Python 3.12.14, Playwright 1.62.0, Chromium 156.0.8078.79 headless, disposable persistent profile, loopback HTTP only for page requests",
+  "builder": "gpt-6.2-sol",
+  "source": "sha256:4fc2347b7e1404d3690bace187714ba2a388a44f70b6fe64a1cde3228fea065e",
+  "artifact": "sha256:4fc2347b7e1404d3690bace187714ba2a388a44f70b6fe64a1cde3228fea065e",
+  "run": "urn:uuid:847709c1-8fda-4822-bf4e-df5667786e8d",
+  "checks": [
+    {
+      "id": "TEST-1",
+      "result": "pass",
+      "observation": "Source review found inline resources and no external requests or permission APIs. Across both launches, the browser route observed nine local document requests and no other requests. The add, edit, remove, filter and reload flows worked.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "replay.py and reviewed index.html"
+    },
+    {
+      "id": "TEST-2",
+      "result": "pass",
+      "observation": "Whitespace was rejected visibly. Trimmed duplicates and literal <em>Draft</em> text appeared as three unread rows in insertion order.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "replay.py and reviewed index.html"
+    },
+    {
+      "id": "TEST-3",
+      "result": "pass",
+      "observation": "Only the second of two identically titled entries changed to read and back.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "replay.py and reviewed index.html"
+    },
+    {
+      "id": "TEST-4",
+      "result": "pass",
+      "observation": "Both entries remained before confirmation and after cancellation. Confirming removed only the targeted read entry.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "replay.py and reviewed index.html"
+    },
+    {
+      "id": "TEST-5",
+      "result": "pass",
+      "observation": "Reload reset to All. Read, Unread and All contained the expected ordered rows. Edited entries immediately left the active filtered view.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "replay.py and reviewed index.html"
+    },
+    {
+      "id": "TEST-6",
+      "result": "pass",
+      "observation": "A new profile was empty. After edits, reload and full browser restart on the same origin preserved Notes as read and Draft as unread, with Memo absent.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "replay.py and reviewed index.html"
+    },
+    {
+      "id": "TEST-7",
+      "result": "pass",
+      "observation": "Three forced write failures showed errors and preserved the prior list. Draft remained in the field and the retry added it once.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "replay.py and reviewed index.html"
+    },
+    {
+      "id": "TEST-8",
+      "result": "blocked",
+      "observation": "Keyboard probes added, filtered, toggled and removed entries with named focus targets. A human tester has not reviewed visible focus and accessibility information. This is partial evidence only.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "replay.py and reviewed index.html"
+    }
+  ],
+  "limitations": "One default build on one browser under shared control. No human accessibility review. Browser request interception is not host-level isolation. Concurrent tabs were outside this exercise."
+}

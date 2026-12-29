@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Reading List</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 1rem/1.5 system-ui, sans-serif;
+      color: #233a32;
+      background: #f8f6f0;
+      --paper: #fffefa;
+      --green: #255546;
+      --border: #cbd2c7;
+      --muted: #4d6057;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; border-top: .45rem solid var(--green); }
+    main { width: min(47rem, calc(100% - 2rem)); margin: clamp(2rem, 8vw, 5rem) auto; }
+    header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1rem; }
+    h1 { font: 600 clamp(2.6rem, 8vw, 4.7rem)/1.05 Georgia, serif; letter-spacing: -.055em; margin: 0; }
+    #counts { margin: 0; color: var(--muted); font-size: .9rem; }
+    form.add { margin: 1.8rem 0; background: var(--paper); padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--border); border-radius: 1rem; }
+    .add label { display: block; font-weight: 650; margin: 0 0 .35rem; }
+    .fields, .actions { display: flex; gap: .5rem; align-items: stretch; }
+    .fields input { flex: 1; min-width: 0; }
+    input, button { font: inherit; color: inherit; }
+    input[type="text"], button {
+      border: 1px solid #81958a; border-radius: .55rem; background: var(--paper); padding: .55rem .75rem;
+    }
+    button { cursor: pointer; font-weight: 650; }
+    button:hover { background: #ebf0e9; }
+    button.primary, dialog button.danger { border-color: transparent; color: #fff; background: var(--green); }
+    button.primary:hover { background: #183c31; }
+    button.danger { color: #873a31; }
+    dialog button.danger { background: #873a31; }
+    dialog button.danger:hover { background: #692a23; }
+    :focus-visible, .filters input:focus-visible + span { outline: 3px solid #436baf; outline-offset: 3px; }
+    .filters { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .8rem; padding: 0; border: 0; }
+    .filters label { position: relative; cursor: pointer; }
+    .sr-only, .filters input { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden; }
+    .filters span { display: block; border: 1px solid transparent; border-radius: 2rem; padding: .4rem .95rem; color: var(--muted); font-weight: 650; }
+    .filters label:hover span { background: #ebf0e9; }
+    .filters input:checked + span { color: #194738; background: #e0ebe0; border-color: #789588; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; padding: .85rem .95rem; background: var(--paper); border: 1px solid var(--border); border-radius: .8rem; }
+    .entry + .entry { margin-top: .45rem; }
+    .entry-title { display: block; font-weight: 650; overflow-wrap: anywhere; }
+    .entry-status { display: inline-block; color: #325b4b; background: #e9f0e9; border-radius: 1rem; padding: .05rem .5rem; margin-top: .25rem; font-size: .82rem; }
+    .entry-status[data-read="true"] { color: #4d544d; background: #eeeee9; }
+    .entry .actions button { font-size: .88rem; }
+    .error { grid-column: 1 / -1; color: #873a31; margin: 0; font-size: .9rem; }
+    .error:not(:empty) { margin-top: .55rem; }
+    #empty { margin: 0; color: var(--muted); padding: 1.25rem; border: 1px dashed #a5b3a7; border-radius: .8rem; }
+    dialog { width: min(26rem, calc(100% - 2rem)); padding: 1.4rem; color: inherit; background: var(--paper); border: 1px solid var(--border); border-radius: 1rem; box-shadow: 0 .75rem 2.5rem #16372c26; }
+    dialog::backdrop { background: #142e25a0; }
+    dialog h2 { margin: 0; font: 600 1.65rem/1.2 Georgia, serif; }
+    dialog p { overflow-wrap: anywhere; margin: .65rem 0 1.2rem; }
+    dialog .actions { justify-content: flex-end; }
+    @media (max-width: 35rem) {
+      .entry { grid-template-columns: minmax(0, 1fr); }
+      .entry .actions { margin-top: .55rem; flex-wrap: wrap; }
+    }
+    @media (forced-colors: active) {
+      .filters input:checked + span { border-color: Highlight; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Reading List</h1>
+      <p id="counts" role="status"></p>
+    </header>
+    <p id="load-error" class="error" role="alert"></p>
+    <form id="add" class="add" novalidate>
+      <label for="title">Title</label>
+      <div class="fields">
+        <input id="title" type="text" placeholder="Enter a title" autocomplete="off" aria-describedby="title-error">
+        <button class="primary" type="submit">Add title</button>
+      </div>
+      <p id="title-error" class="error" role="alert"></p>
+    </form>
+    <section aria-label="Saved titles">
+      <fieldset id="filters" class="filters">
+        <legend class="sr-only">Filter by status</legend>
+        <label><input type="radio" name="filter" value="all"><span>All</span></label>
+        <label><input type="radio" name="filter" value="unread"><span>Unread</span></label>
+        <label><input type="radio" name="filter" value="read"><span>Read</span></label>
+      </fieldset>
+      <p id="empty" hidden></p>
+      <ul id="list" role="list"></ul>
+    </section>
+    <template id="entry-template">
+      <li class="entry">
+        <div>
+          <bdi class="entry-title"></bdi>
+          <span class="entry-status"></span>
+        </div>
+        <div class="actions">
+          <button type="button" data-toggle></button>
+          <button type="button" class="danger" data-remove>Remove</button>
+        </div>
+        <p class="error" role="alert"></p>
+      </li>
+    </template>
+    <dialog id="confirm" aria-labelledby="confirm-heading" aria-describedby="confirm-description">
+      <form method="dialog">
+        <h2 id="confirm-heading">Remove this title?</h2>
+        <p id="confirm-description"><bdi></bdi> will be removed from your list.</p>
+        <div class="actions">
+          <button value="cancel" autofocus>Cancel</button>
+          <button class="danger" value="remove">Remove</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <script>
+    const INITIAL_FILTER = "all";
+    const CONFIRM_REMOVAL = true;
+    const STORAGE_KEY = "reading-list";
+
+    const byId = (id) => document.getElementById(id);
+    const titleInput = byId("title");
+    const titleError = byId("title-error");
+    const filters = byId("filters");
+    const dialog = byId("confirm");
+    const list = byId("list");
+    const empty = byId("empty");
+    const counts = byId("counts");
+    let entries = null;
+    let activeFilter = INITIAL_FILTER;
+    let pendingRemoval = null;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+      if (!Array.isArray(saved) || saved.some((entry) =>
+        typeof entry?.title !== "string" || !entry.title.trim() || typeof entry.read !== "boolean")) {
+        throw new Error("Invalid reading list");
+      }
+      entries = saved;
+    } catch {
+      byId("load-error").textContent = "Couldn’t load your saved list. Reload the page to try again.";
+    }
+
+    function save(next, error) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        error.textContent = "Couldn’t save your change. Try again.";
+        return false;
+      }
+      entries = next;
+      return true;
+    }
+
+    function removeEntry(index, error) {
+      if (save(entries.filter((_, position) => position !== index), error)) render(index);
+    }
+
+    function makeRow(entry, index) {
+      const row = byId("entry-template").content.firstElementChild.cloneNode(true);
+      const status = row.querySelector(".entry-status");
+      const toggle = row.querySelector("[data-toggle]");
+      const remove = row.querySelector("[data-remove]");
+      const error = row.querySelector(".error");
+      const target = `${entry.title}, entry ${index + 1}`;
+
+      row.querySelector(".entry-title").textContent = entry.title;
+      status.textContent = entry.read ? "Read" : "Unread";
+      status.dataset.read = String(entry.read);
+      toggle.textContent = entry.read ? "Mark unread" : "Mark read";
+      toggle.setAttribute("aria-label", `${toggle.textContent}: ${target}`);
+      remove.setAttribute("aria-label", `Remove: ${target}`);
+
+      toggle.addEventListener("click", () => {
+        const next = entries.map((item, position) => position === index ? { ...item, read: !item.read } : item);
+        if (save(next, error)) render(index);
+      });
+      remove.addEventListener("click", () => {
+        if (!CONFIRM_REMOVAL) {
+          removeEntry(index, error);
+          return;
+        }
+        pendingRemoval = { index, error };
+        dialog.querySelector("bdi").textContent = `“${entry.title}”`;
+        dialog.returnValue = "cancel";
+        dialog.showModal();
+      });
+      return row;
+    }
+
+    function render(focusIndex) {
+      const saved = entries ?? [];
+      const matches = saved.map((entry, index) => ({ entry, index })).filter(({ entry }) =>
+        activeFilter === "all" || entry.read === (activeFilter === "read"));
+      const rows = matches.map(({ entry, index }) => makeRow(entry, index));
+      const readCount = saved.filter((entry) => entry.read).length;
+
+      const summary = entries === null ? "" : `${saved.length - readCount} unread · ${readCount} read`;
+      if (counts.textContent !== summary) counts.textContent = summary;
+      list.replaceChildren(...rows);
+      empty.hidden = entries === null || rows.length > 0;
+      empty.textContent = activeFilter === "all" ? "Your list is empty." : `No ${activeFilter} titles.`;
+
+      if (focusIndex !== undefined) {
+        const next = matches.findIndex(({ index }) => index >= focusIndex);
+        const control = rows.at(next)?.querySelector("[data-toggle]") ?? filters.querySelector(":checked");
+        control.focus();
+      }
+    }
+
+    const clearTitleError = () => {
+      titleError.textContent = "";
+      titleInput.removeAttribute("aria-invalid");
+    };
+    titleInput.addEventListener("input", clearTitleError);
+    byId("add").addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearTitleError();
+      const title = titleInput.value.trim();
+      if (!title) {
+        titleError.textContent = "Enter a title to add.";
+        titleInput.setAttribute("aria-invalid", "true");
+      } else if (entries !== null && save([...entries, { title, read: false }], titleError)) {
+        titleInput.value = "";
+        render();
+      }
+      titleInput.focus();
+    });
+
+    dialog.addEventListener("close", () => {
+      const selection = pendingRemoval;
+      pendingRemoval = null;
+      if (selection && dialog.returnValue === "remove") removeEntry(selection.index, selection.error);
+    });
+
+    filters.querySelector(`input[value="${INITIAL_FILTER}"]`).checked = true;
+    filters.addEventListener("change", (event) => {
+      activeFilter = event.target.value;
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

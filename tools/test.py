@@ -231,6 +231,15 @@ class ReportTests(unittest.TestCase):
                 runs.add(report["run"])
         self.assertEqual(len(runs), 4)
 
+    def test_browser_report_retains_human_block(self):
+        folder = ROOT / "experiments/reading-list"
+        report = read_report(folder / "report.json")
+        result = evaluate(read_package(ROOT / "packages/reading-list"), report,
+                          artifact=folder / "index.html", selections={})
+        self.assertEqual(result["required"], "blocked")
+        self.assertEqual(result["checks"]["TEST-8"], "blocked")
+        self.assertEqual(list(result["checks"].values()).count("pass"), 7)
+
     def test_incomplete_report(self):
         example = vector("blocked")
         minimal = read_package(MINIMAL)
