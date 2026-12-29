@@ -1,0 +1,57 @@
+<main id="main" class="home">
+  <section class="hero wrap">
+    <div class="lead">
+      <p class="eyebrow"><span class="signal"></span>Generative Software Package</p>
+      <h1>One package.<br>Different builds.<br><em>Same checks.</em></h1>
+      <p class="intro">Describe what software should do, which choices belong to the user and how to verify each build. Hand that package to any builder.</p>
+      <div class="buttons"><a class="primary" href="spec/0.1/index.html">Read the draft <span aria-hidden="true">→</span></a>
+        <a class="secondary" href="tools/index.html">Try it locally</a></div>
+    </div>
+    <div class="example">
+      <div class="demo-title"><span class="file-icon" aria-hidden="true"></span><b>Line Tally</b><span class="small">Example 01</span></div>
+      <p class="caption">Count lines in the order they first appear.</p>
+      <fieldset>
+        <legend class="sr">Choose a build configuration</legend>
+        <input class="sr" type="radio" id="default" name="build" checked><label for="default">Default</label>
+        <input class="sr" type="radio" id="custom" name="build"><label for="custom">Fold case + filter</label>
+        <div class="streams">
+          <div><h2>Input lines</h2><div class="tokens" aria-label="B, a, B, b, a, B, c"><b>B</b><b>a</b><b>B</b><b>b</b><b>a</b><b>B</b><b>c</b></div></div>
+          <div class="rule"></div>
+          <div class="result"><h2>Output · count and key</h2>
+            <div class="bars plain"><span style="--w:75%">3 <b>B</b></span><span style="--w:50%">2 <b>a</b></span><span style="--w:25%">1 <b>b</b></span><span style="--w:25%">1 <b>c</b></span></div>
+            <div class="bars folded"><span style="--w:100%">4 <b>b</b></span><span style="--w:50%">2 <b>a</b></span></div>
+          </div>
+        </div>
+        <p class="note plain">Keep case and include every key.</p>
+        <p class="note folded">Lowercase ASCII letters and omit singletons.</p>
+      </fieldset>
+      <a class="source" href="packages/line-tally/index.html">Inspect the five package files <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="band" id="examples">
+    <div class="wrap">
+      <div class="section-title"><h2>Inside a package</h2><a href="conformance/minimal/gsp.yaml">Open a minimal manifest <span aria-hidden="true">→</span></a></div>
+      <div class="steps">
+        <div><span class="small">01 / Describe</span><h3>What must happen?</h3><p>Give each required behavior an identity. State the trigger and an observable result.</p><a href="rfcs/0002-requirements.html">Requirements →</a></div>
+        <div><span class="small">02 / Configure</span><h3>Who gets to choose?</h3><p>Offer typed settings and explicit defaults. Ask separately for permission to act.</p><a href="rfcs/0003-configuration.html">Configuration →</a></div>
+        <div><span class="small">03 / Verify</span><h3>What did we observe?</h3><p>Check the exact build. Preserve failures and gaps so a reviewer can judge the evidence.</p><a href="rfcs/0004-verification.html">Verification →</a></div>
+      </div>
+      <div class="package-links"><span class="small">Examples</span>
+        <a href="packages/line-tally/index.html">CLI · Line Tally →</a>
+        <a href="packages/reading-list/index.html">Browser · Reading List →</a>
+        <a href="packages/window-taskbar/index.html">macOS · Window Taskbar →</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap evidence" id="evidence">
+    <div><p class="eyebrow">Implementation notes</p><h2>What we tested</h2>
+      <p>These local exercises share project oversight. We welcome reproductions by independent teams.</p>
+      <a href="docs/review.html">How to review the draft →</a></div>
+    <div class="results">
+      <a href="experiments/reader/index.html"><span><b>Reader agreement</b><small>Three readers · 87 shared cases</small></span><span aria-hidden="true">→</span></a>
+      <a href="experiments/line-tally/index.html"><span><b>Line Tally</b><small>Four builds · 44 byte comparisons</small></span><span aria-hidden="true">→</span></a>
+      <a href="experiments/reading-list/index.html"><span><b>Reading List</b><small>Seven checks passed · human review pending</small></span><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <aside class="notice"><div class="wrap"><b>Candidate Public Working Draft 1</b><span>This proposal awaits rights approval and independent review.</span><a href="docs/release.html">Publication status →</a></div></aside>
+</main>

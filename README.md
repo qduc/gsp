@@ -1,39 +1,60 @@
 # Generative Software Package (GSP)
 
-Give two coding agents the same package. They may choose different implementations. Can an independent person tell whether both delivered the product?
+Give two coding agents the same package. They may choose different implementations. How can a third person tell whether both delivered the product?
 
-GSP makes that question testable. A package describes observable behavior, the choices a user can make, the authority a build needs and the evidence a verifier should collect. A package can travel as a directory without a registry, marketplace or particular AI service.
+A **GSP** is a directory that describes software through its observable behavior, the settings a consumer can choose, the permissions a build may need and the checks a verifier can perform. It travels without a registry, an original implementation or a particular AI service.
 
-**Draft 0.1** · Local design proposals, open to revision. These are project RFCs. No external standards body has endorsed them.
+**0.1 · Candidate Public Working Draft 1** · [Read the specification](spec/0.1/README.md) · [Review the draft](docs/review.md) · [Publication status](docs/release.md)
 
-## Try it on a real app
+This is a proposal for an open standard. No standards body has endorsed it. [Licensing and implementation rights](LICENSING.md) await a decision by the rights holders. The project does not certify implementations.
 
-1. Inspect [Window Taskbar](packages/window-taskbar/README.md) and its [manifest](packages/window-taskbar/gsp.yaml). It targets Swift 6 on Apple Silicon.
-2. Run `ruby --disable-gems tools/check.rb packages/window-taskbar` with Ruby 2.6+ and Psych. This checks the example's structure and references without executing its instructions.
-3. Give a coding agent just that directory as read-only input and an empty output workspace. Ask it to implement the package, record its configuration and report evidence for each check. Keep the original app out of context.
-4. Have another person or runner exercise the [acceptance checks](packages/window-taskbar/acceptance.yaml) against that exact build. Compare the observed outcomes and any missing evidence.
+## See what changes between builds
 
-No generated build has been certified. The checker is a development aid for trusted local fixtures. Run `ruby --disable-gems tools/test.rb` for mutation tests.
+[Line Tally](packages/line-tally/README.md) counts nonempty input lines. Feed it `B\na\nB\nb\na\nB\nc`. Its default build treats capitals separately. A second build folds ASCII capitals and drops keys seen only once. Both preserve first-seen order.
 
-## Drafts
-
-| RFC | Question |
+| Build | Output rows, written as count and key |
 | --- | --- |
-| [0000 · Model](rfcs/0000-model.md) | What travels between creator, builder and verifier? |
-| [0001 · Format](rfcs/0001-format.md) | How do I read a package without executing it? |
-| [0002 · Requirements](rfcs/0002-requirements.md) | What must the product do? |
-| [0003 · Configuration](rfcs/0003-configuration.md) | Which choices belong to the customer? |
-| [0004 · Verification](rfcs/0004-verification.md) | Which claims does the evidence support? |
-| [0005 · Composition](rfcs/0005-composition.md) | How could packages fit together? |
-| [0006 · Lifecycle](rfcs/0006-lifecycle.md) | When does the builder stop or retry? |
-| [0007 · Provenance](rfcs/0007-provenance.md) | How can we reproduce and upgrade a build? |
-| [0008 · Trust](rfcs/0008-trust.md) | Who authorizes an action? |
-| [0009 · Distribution](rfcs/0009-distribution.md) | How could a registry deliver a package? |
-| [0010 · Interoperability](rfcs/0010-interoperability.md) | What can different agents exchange? |
-| [0011 · Intent compiler](rfcs/0011-intent-compiler.md) | How does a conversation become a reviewable GSP package? [Finalization checklist](rfcs/0011-checklist.md) |
+| Default | `3 B` · `2 a` · `1 b` · `1 c` |
+| Custom | `4 b` · `2 a` |
 
-Read 0000–0004 and 0008 first. Composition and registry drafts explore future extensions. There is no archive format, hosted registry or agent runtime in this repo.
+Two builders produced four stand-alone files in Python and JavaScript. All four matched the expected bytes in a [local pilot](experiments/line-tally/README.md). A separate [reader experiment](experiments/reader/README.md) found two Unicode edge cases. In a [browser exercise](experiments/reading-list/README.md), seven checks passed and a human accessibility review remains blocked. These exercises were run within this project. Independent review is open work.
 
-## Changing the draft
+## Try it locally
 
-Propose one observable change, show a package or counterexample, describe the effect on existing readers, and add a fixture when a tool can detect the difference. Keep unproven design choices visible as open questions.
+Check the package structure with Ruby and Psych. This command reads local files as data and does not run the product.
+
+```sh
+ruby --disable-gems tools/check.rb packages/line-tally
+```
+
+Or [install the Python tools](tools/README.md#inspect-and-resolve-with-python) and inspect a custom configuration.
+
+```sh
+python3 tools/gsp.py inspect packages/line-tally --choices '{"fold_ascii":true,"minimum":2}'
+```
+
+For a build exercise, give a builder just the read-only package and an empty controlled output directory. Resolve choices before generation. Review permissions outside the package. Have another person exercise the original checks against the exact file produced. [Handoff and review guide](docs/review.md)
+
+## Choose a starting point
+
+| If you want to… | Start here |
+| --- | --- |
+| Write the smallest package | [Manifest](conformance/minimal/gsp.yaml) · [Requirement](conformance/minimal/requirements.yaml) · [Check](conformance/minimal/acceptance.yaml) |
+| Describe a product with choices | [CLI](packages/line-tally/README.md) · [Browser](packages/reading-list/README.md) · [Native macOS](packages/window-taskbar/README.md) |
+| Implement a reader | [Core](spec/0.1/README.md) · [Schemas](schemas/0.1/README.md) · [Conformance suite](conformance/README.md) |
+| Evaluate a build | [Verdicts](rfcs/0004-verification.md) · [Report profile](rfcs/0007-provenance.md) · [Report tool](tools/README.md#evaluate-a-report) |
+| Assess safety | [Authority rules](rfcs/0008-trust.md) · [Threat model](docs/threat-model.md) · [Security reporting](SECURITY.md) |
+| Compare approaches | [Related work](docs/related-work.md) · [Change history](CHANGELOG.md) |
+| Participate | [Charter](CHARTER.md) · [Governance](GOVERNANCE.md) · [Contributing](CONTRIBUTING.md) · [Conduct](CODE_OF_CONDUCT.md) |
+
+## Draft map
+
+The [edition index](spec/0.1/README.md) defines the normative scope. RFC numbers belong to this project.
+
+| Status | Chapters |
+| --- | --- |
+| Core | [0000 Model](rfcs/0000-model.md) · [0001 Format](rfcs/0001-format.md) · [0002 Requirements](rfcs/0002-requirements.md) · [0003 Configuration](rfcs/0003-configuration.md) · [0004 Verification](rfcs/0004-verification.md) · [0008 Trust](rfcs/0008-trust.md) |
+| Optional profiles | [0006 Lifecycle](rfcs/0006-lifecycle.md) · [0007 Reports](rfcs/0007-provenance.md) · [0010 Interoperability](rfcs/0010-interoperability.md) |
+| Exploratory | [0005 Composition](rfcs/0005-composition.md) · [0009 Distribution](rfcs/0009-distribution.md) · [0011 Intent compiler](rfcs/0011-intent-compiler.md) and [its checklist](rfcs/0011-checklist.md) |
+
+The project defines no mandatory cloud runtime, marketplace, archive format, agent protocol or natural-language compiler.

@@ -23,6 +23,6 @@ This handoff profile specifies semantics and leaves transport open. A builder ha
 3. Have a third verifier run the original checks independently on each artifact. Compare verdicts by requirement ID, investigate disagreements and publish denominators alongside any success rate.
 4. Repeat with the compact configuration in the package guide. An agent that silently substitutes defaults fails the configuration check even when the UI works.
 
-Passing this exercise demonstrates agreement for the tested snapshots and environments only. The macOS exercise remains unrun. See the smaller [Line Tally pilot](../experiments/line-tally/README.md) for a same-model exercise with two runtimes.
+Passing this exercise demonstrates agreement for the tested snapshots and environments only. The macOS exercise remains unrun. See the smaller [Line Tally pilot](../experiments/line-tally/README.md) for a project-run exercise with two runtimes.
 
-Open question — Should the next revision standardize JSON reports first or a streaming protocol for negotiation?
+Open question — Which fields from the optional JSON report should an agent carry in a streaming handoff?
