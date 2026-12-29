@@ -1,0 +1,17 @@
+# Contributing to GSP
+
+Start with the [0.1 specification](spec/0.1/README.md) and the [Window Taskbar example](packages/window-taskbar/README.md). The project welcomes specification clarifications, concrete implementation feedback, packages and fixtures that test a rule, and improvements to the development tools.
+
+## Open a proposal
+
+Use the repository’s issue or pull request tracker when available. For an editorial fix or a localized tool correction, a pull request can stand on its own. For a change to conformance, authority or interchange, start with an issue or draft RFC and link it from the pull request.
+
+- Point to the specification version and passage, or the tool and version you used.
+- Explain the observed problem and proposed behavior. Provide a small, shareable example or counterexample.
+- Describe the effect on existing packages and implementations, including what might need to migrate.
+- Include a fixture or describe how two independent implementations could compare results.
+- List open questions and any review you need.
+
+Run `python3 tools/test.py` for changes to the tools, fixtures or tested rules. Include the relevant results and identify any manual checks. Remove secrets, personal data and material you lack permission to share. When reporting a possible vulnerability, follow the [security policy](SECURITY.md).
+
+Read the [code of conduct](CODE_OF_CONDUCT.md), [governance](GOVERNANCE.md) and [licensing status](LICENSING.md) before contributing. Submit only work you have permission to share under the applicable contribution terms. Discuss contributions that may raise ownership or licensing questions with a maintainer before posting the material.
