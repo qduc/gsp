@@ -22,6 +22,11 @@ def assemble(output):
         raise SystemExit("Commit or set aside local edits before building a review archive.")
     revision = git("rev-parse", "HEAD").decode("ascii").strip()
     name = f"gsp-0.1-{revision[:12]}"
+    # Git ZIP entries for ordinary non-executables can omit POSIX mode bits.
+    # Validate types against the selected Git tree, before extraction.
+    for record in git("ls-tree", "-rz", revision).split(b"\0"):
+        if record and not record.startswith((b"100644 blob ", b"100755 blob ")):
+            raise ValueError(f"expected only tracked regular files: {record!r}")
     source = git("archive", "--format=zip", revision)
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
@@ -31,8 +36,6 @@ def assemble(output):
             for entry in snapshot.infolist():
                 if entry.is_dir():
                     continue
-                if not stat.S_ISREG(entry.external_attr >> 16):
-                    raise ValueError(f"expected regular file {entry.filename}")
                 snapshot.extract(entry, folder / "source")
             stamp = snapshot.getinfo("README.md").date_time
         subprocess.run([sys.executable, "tools/site.py", "--output", str(folder / "reading")],

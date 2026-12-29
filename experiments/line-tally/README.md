@@ -1,6 +1,8 @@
 # Can two builders deliver the same Line Tally?
 
-**Local interoperability pilot · 29 December 2026** · [Package 0.1.1](../../packages/line-tally/README.md) · [Core and Report profile](../../spec/0.1/README.md) at revision `75805c76f9f72eecd3b44655cbce0368a6290cce`
+**Local interoperability pilot · 29 December 2026** · [Package 0.1.1](../../packages/line-tally/README.md) · [Current edition index](../../spec/0.1/README.md)
+
+The pilot used the Core and Report profile at Git revision `75805c76f9f72eecd3b44655cbce0368a6290cce`.
 
 All four builds passed the six registered checks under the tested conditions. They also matched five supplemental probes each. The original Python and JavaScript source files, expected bytes, commands and four scoped reports are included here. This is a project-run pilot under shared control. **There is no claim of independent certification or general agent compatibility.**
 

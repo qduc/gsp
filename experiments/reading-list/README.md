@@ -2,7 +2,7 @@
 
 **Required verdict · blocked** · Seven checks passed. TEST-8 needs a human accessibility review. [Report](report.json) · [Acceptance procedures](../../packages/reading-list/acceptance.yaml) · [Build contract](../../packages/reading-list/README.md)
 
-On 29 December 2026 a fresh gpt-6.2-sol builder received the five package files, a blank output location and instructions to produce one offline HTML file using localStorage for Chromium. It recorded the defaults `initial_filter="all"` and `confirm_removal=true` before generation. The [artifact](index.html) is the submitted file. The [Core and Report profile](../../spec/0.1/README.md) for the run are at revision `75805c76f9f72eecd3b44655cbce0368a6290cce`.
+On 29 December 2026 a fresh gpt-6.2-sol builder received the five package files, a blank output location and instructions to produce one offline HTML file using localStorage for Chromium. It recorded the defaults `initial_filter="all"` and `confirm_removal=true` before generation. The [artifact](index.html) is the submitted file. See the [current edition index](../../spec/0.1/README.md). The pilot used the Core and Report profile at Git revision `75805c76f9f72eecd3b44655cbce0368a6290cce`.
 
 The coordinator reviewed the source and exercised the page with [Playwright](replay.py) under shared project control. The test server served only the reviewed bytes on a random loopback port. The disposable profile blocked service workers. Request routing permitted only GET for the document at the selected origin. We inspected the app's destinations and observed nine local document requests and no others. These controls apply to this reviewed app and browser context. They do not isolate a general-purpose browser from the host.
 
