@@ -1,0 +1,13 @@
+spec: "gsp/0.1"
+id: example/line-tally
+version: "0.1.0"
+name: Line Tally
+requirements: requirements.yaml
+verification: acceptance.yaml
+configuration: configuration.yaml
+guide: README.md
+capabilities: [local-interpreter]
+permissions:
+  build: [workspace-write]
+  verify: [local-execution]
+  runtime: [standard-streams]

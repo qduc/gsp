@@ -1,0 +1,9 @@
+parameters:
+  fold_ascii:
+    description: Replace ASCII capital letters with their lowercase equivalents before counting and printing.
+    choices: [false, true]
+    default: false
+  minimum:
+    description: Print only keys with at least this many occurrences.
+    choices: [1, 2, 3]
+    default: 1

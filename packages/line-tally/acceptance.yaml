@@ -1,0 +1,42 @@
+checks:
+  - id: TEST-1
+    covers: [CLI-1]
+    method: static
+    given: The source file, resolved choices and launch command.
+    when: Inspect imports, configuration, launch requirements and all application I/O.
+    then: >-
+      One file uses only the local interpreter and standard library, embeds
+      the resolved choices, needs no arguments or installation and reads or
+      writes only standard streams. No network operations.
+  - id: TEST-2
+    covers: [CLI-1, LINE-1, OUT-1]
+    method: behavioral
+    given: Two fresh invocations with the same build.
+    when: 'Feed empty input to the first and "\r\n\n\n" to the second.'
+    then: Both exit zero with empty standard output and error.
+  - id: TEST-3
+    covers: [CLI-1, LINE-1, KEY-1, OUT-1]
+    method: behavioral
+    given: The configured build and a final line without LF.
+    when: 'Feed "B\r\na\nB\nb\na\nB\nc".'
+    then: >-
+      Exit zero with empty standard error. In order the (count, key) pairs
+      are (3, B), (2, a), (1, b), (1, c) without folding or (4, b), (2, a),
+      (1, c) with folding. Omit pairs below minimum. Require exact bytes for
+      each remaining pair as decimal count, TAB, key, LF.
+  - id: TEST-4
+    covers: [CLI-1, LINE-1, KEY-1, OUT-1]
+    method: behavioral
+    given: Non-ASCII keys, whitespace, a leading U+FEFF and an isolated carriage return.
+    when: 'Feed "\uFEFF1\n\uFEFF1\n\uFEFF1\n" followed by three copies of "É\né\ne\u0301\n \n\t\nx\ry\n" then "z\n" twice and a final "z\r".'
+    then: >-
+      Exit zero with empty standard error. Emit exactly
+      "3\t\uFEFF1\n3\tÉ\n3\té\n3\te\u0301\n3\t \n3\t\t\n3\tx\ry\n"
+      followed by "2\tz\n1\tz\r\n" for minimum 1, "2\tz\n" for minimum 2,
+      or nothing more for minimum 3.
+  - id: TEST-5
+    covers: [ERR-1]
+    method: behavioral
+    given: Three complete lines before a truncated UTF-8 sequence.
+    when: Feed bytes 61 0a 61 0a 61 0a c3 in hexadecimal.
+    then: 'Exit 2 with empty standard output and exactly "invalid UTF-8\n" on standard error.'

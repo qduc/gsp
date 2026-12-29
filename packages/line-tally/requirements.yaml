@@ -1,0 +1,33 @@
+requirements:
+  - id: CLI-1
+    priority: MUST
+    statement: >-
+      Deliver a single source file runnable without arguments using a local
+      interpreter and its standard library. Embed the resolved choices at build
+      time. For valid UTF-8 on standard input, exit zero with empty standard error.
+      Use only standard streams for application I/O. Require no network or installation.
+  - id: LINE-1
+    priority: MUST
+    statement: >-
+      Split decoded input on LF. Remove one CR immediately before each LF.
+      Include any unterminated final line. Discard only empty lines.
+      Preserve all other characters including spaces, tabs, a leading U+FEFF
+      and any CR without a following LF.
+  - id: KEY-1
+    priority: MUST
+    statement: >-
+      If fold_ascii is true, replace U+0041 through U+005A with U+0061 through
+      U+007A respectively. Otherwise leave the line as is. Use the resulting
+      exact Unicode scalar sequence as the key without other normalization.
+  - id: OUT-1
+    priority: MUST
+    statement: >-
+      Count occurrences of each key. For each key with count at least minimum,
+      in order of first occurrence in the input, write the decimal count with
+      no leading zeros, a single TAB, the key and LF to standard output as
+      UTF-8. Write nothing else and emit no encoding marker.
+  - id: ERR-1
+    priority: MUST
+    statement: >-
+      On ill-formed UTF-8 anywhere in the input, exit 2 with empty standard
+      output and exactly the ASCII text invalid UTF-8 followed by LF on standard error.
