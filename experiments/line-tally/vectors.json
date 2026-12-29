@@ -1,0 +1,152 @@
+[
+  {
+    "id": "TEST-2",
+    "name": "empty_input",
+    "stdin_hex": "",
+    "default": {
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "exit": 0
+    },
+    "custom": {
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "exit": 0
+    }
+  },
+  {
+    "id": "TEST-2",
+    "name": "empty_crlf_and_lf_lines",
+    "stdin_hex": "0d0a0a0a",
+    "default": {
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "exit": 0
+    },
+    "custom": {
+      "stdout_hex": "",
+      "stderr_hex": "",
+      "exit": 0
+    }
+  },
+  {
+    "id": "TEST-3",
+    "name": "ordered_counts_and_unterminated_key",
+    "stdin_hex": "420d0a610a420a620a610a420a63",
+    "default": {
+      "stdout_hex": "3309420a3209610a3109620a3109630a",
+      "stderr_hex": "",
+      "exit": 0
+    },
+    "custom": {
+      "stdout_hex": "3409620a3209610a",
+      "stderr_hex": "",
+      "exit": 0
+    }
+  },
+  {
+    "id": "TEST-4",
+    "name": "exact_unicode_and_whitespace",
+    "stdin_hex": "efbbbf310aefbbbf310aefbbbf310ac3890ac3a90a65cc810a200a090a780d790ac3890ac3a90a65cc810a200a090a780d790ac3890ac3a90a65cc810a200a090a780d790a7a0a7a0a7a0d",
+    "default": {
+      "stdout_hex": "3309efbbbf310a3309c3890a3309c3a90a330965cc810a3309200a3309090a3309780d790a32097a0a31097a0d0a",
+      "stderr_hex": "",
+      "exit": 0
+    },
+    "custom": {
+      "stdout_hex": "3309efbbbf310a3309c3890a3309c3a90a330965cc810a3309200a3309090a3309780d790a32097a0a",
+      "stderr_hex": "",
+      "exit": 0
+    }
+  },
+  {
+    "id": "TEST-5",
+    "name": "truncated_utf8_after_valid_lines",
+    "stdin_hex": "610a610a610ac3",
+    "default": {
+      "stdout_hex": "",
+      "stderr_hex": "696e76616c6964205554462d380a",
+      "exit": 2
+    },
+    "custom": {
+      "stdout_hex": "",
+      "stderr_hex": "696e76616c6964205554462d380a",
+      "exit": 2
+    }
+  },
+  {
+    "id": "EXTRA-1",
+    "name": "remove_only_one_cr_before_lf",
+    "stdin_hex": "0d0d0a0d0d0a0d",
+    "default": {
+      "stdout_hex": "33090d0a",
+      "stderr_hex": "",
+      "exit": 0
+    },
+    "custom": {
+      "stdout_hex": "33090d0a",
+      "stderr_hex": "",
+      "exit": 0
+    }
+  },
+  {
+    "id": "EXTRA-2",
+    "name": "ascii_range_and_kelvin_sign",
+    "stdin_hex": "5a415b0a7a615b0a4b0a6b0ae284aa0ae284aa0a",
+    "default": {
+      "stdout_hex": "31095a415b0a31097a615b0a31094b0a31096b0a3209e284aa0a",
+      "stderr_hex": "",
+      "exit": 0
+    },
+    "custom": {
+      "stdout_hex": "32097a615b0a32096b0a3209e284aa0a",
+      "stderr_hex": "",
+      "exit": 0
+    }
+  },
+  {
+    "id": "EXTRA-3",
+    "name": "surrogate_utf8_between_valid_lines",
+    "stdin_hex": "610a610aeda0800a620a",
+    "default": {
+      "stdout_hex": "",
+      "stderr_hex": "696e76616c6964205554462d380a",
+      "exit": 2
+    },
+    "custom": {
+      "stdout_hex": "",
+      "stderr_hex": "696e76616c6964205554462d380a",
+      "exit": 2
+    }
+  },
+  {
+    "id": "EXTRA-4",
+    "name": "embedded_nul_and_supplementary_scalar",
+    "stdin_hex": "f09f998200610af09f998200610af09f998200610af09f998200610af09f998200610af09f998200610af09f998200610af09f998200610af09f998200610af09f998200610a",
+    "default": {
+      "stdout_hex": "313009f09f998200610a",
+      "stderr_hex": "",
+      "exit": 0
+    },
+    "custom": {
+      "stdout_hex": "313009f09f998200610a",
+      "stderr_hex": "",
+      "exit": 0
+    }
+  },
+  {
+    "id": "EXTRA-5",
+    "name": "order_uses_first_occurrence_before_threshold",
+    "stdin_hex": "510a780a780a710a590a",
+    "default": {
+      "stdout_hex": "3109510a3209780a3109710a3109590a",
+      "stderr_hex": "",
+      "exit": 0
+    },
+    "custom": {
+      "stdout_hex": "3209710a3209780a",
+      "stderr_hex": "",
+      "exit": 0
+    }
+  }
+]
