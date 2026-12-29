@@ -1,0 +1,16 @@
+[
+  {"id":"defaults","package":"line-tally","input":{},"resolved":{"fold_ascii":false,"minimum":1}},
+  {"id":"partial","package":"line-tally","input":{"minimum":3},"resolved":{"fold_ascii":false,"minimum":3}},
+  {"id":"custom","package":"line-tally","input":{"fold_ascii":true,"minimum":2},"resolved":{"fold_ascii":true,"minimum":2}},
+  {"id":"bad-number","package":"line-tally","input":{"minimum":4},"invalid":true},
+  {"id":"number-as-string","package":"line-tally","input":{"minimum":"2"},"invalid":true},
+  {"id":"bool-as-int","package":"line-tally","input":{"minimum":true},"invalid":true},
+  {"id":"int-as-bool","package":"line-tally","input":{"fold_ascii":0},"invalid":true},
+  {"id":"bool-as-string","package":"line-tally","input":{"fold_ascii":"false"},"invalid":true},
+  {"id":"unknown-control","package":"line-tally","input":{"limit":1},"invalid":true},
+  {"id":"filter","package":"reading-list","input":{"initial_filter":"unread"},"resolved":{"initial_filter":"unread","confirm_removal":true}},
+  {"id":"case-sensitive","package":"reading-list","input":{"initial_filter":"Unread"},"invalid":true},
+  {"id":"compact","package":"window-taskbar","input":{"row_height":38,"minimum_width":101,"maximum_rows":1,"keep_visible":"manual","badges":false},"resolved":{"row_height":38,"minimum_width":101,"maximum_rows":1,"keep_visible":"manual","badges":false}},
+  {"id":"no-parameters","package":"minimal","input":{},"resolved":{}},
+  {"id":"undeclared","package":"minimal","input":{"x":false},"invalid":true}
+]

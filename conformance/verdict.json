@@ -1,0 +1,19 @@
+{
+  "requirements": {"A-1":"MUST", "B-1":"MUST", "C-1":"SHOULD", "D-1":"MAY"},
+  "covers": {"T-1":["A-1"], "T-2":["A-1","B-1"], "T-3":["C-1"], "T-4":["D-1"]},
+  "cases": [
+    {"id":"omitted", "checks":{}, "required":"unrun"},
+    {"id":"partial", "checks":{"T-1":"pass"}, "required":"unrun"},
+    {"id":"one-missing", "checks":{"T-2":"pass"}, "required":"unrun", "expect":{"A-1":"unrun","B-1":"pass"}},
+    {"id":"shared-failure", "checks":{"T-2":"fail"}, "required":"fail", "expect":{"A-1":"fail","B-1":"fail"}},
+    {"id":"blocked-over-unrun", "checks":{"T-1":"blocked","T-2":"unrun"}, "required":"blocked"},
+    {"id":"fail-over-blocked", "checks":{"T-1":"fail","T-2":"blocked"}, "required":"fail", "expect":{"B-1":"blocked"}},
+    {"id":"separate-priorities", "checks":{"T-1":"pass","T-2":"pass","T-3":"fail","T-4":"blocked"}, "required":"pass", "expect":{"C-1":"fail","D-1":"blocked"}},
+    {"id":"positive", "checks":{"T-1":"pass","T-2":"pass","T-3":"pass","T-4":"pass"}, "required":"pass"},
+    {"id":"known-contradiction", "checks":{"T-1":"pass","T-2":"pass"}, "findings":[["B-1","fail"]], "required":"fail"},
+    {"id":"known-gap", "checks":{"T-1":"pass","T-2":"pass"}, "findings":[["A-1","blocked"]], "required":"blocked"},
+    {"id":"multiple-findings", "checks":{"T-1":"pass","T-2":"pass"}, "findings":[["A-1","fail"],["A-1","blocked"]], "required":"fail"},
+    {"id":"optional-finding", "checks":{"T-1":"pass","T-2":"pass"}, "findings":[["D-1","fail"]], "required":"pass", "expect":{"D-1":"fail"}},
+    {"id":"no-required-behavior", "replace_priorities":{"A-1":"MAY","B-1":"SHOULD"}, "checks":{"T-1":"fail","T-2":"pass"}, "required":"unrated"}
+  ]
+}

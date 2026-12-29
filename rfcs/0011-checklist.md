@@ -29,7 +29,7 @@ Check each item when its evidence is available. Link the decision, fixture, test
 ## 3. Make the draft testable
 
 - [x] Validate the four files embedded in section 4 with [the package checker](../tools/check.rb). The example has two requirements and three checks. This establishes structural validity only.
-- [ ] Turn that extraction into a repeatable regression test. Check the JSON record, claim destinations, source references, diagnostic fields and absence of private records from the emitted directory.
+- [x] Turn that extraction into a [repeatable regression test](../tools/test.py). Check the JSON record, claim destinations, source references, diagnostic fields and absence of private records from the emitted directory.
 - [ ] Convert all seven section 6 exercises into versioned fixtures. For each, specify inputs, decisions, expected status, required diagnostics, allowed variations and forbidden outcomes.
 - [ ] Add negative fixtures for every diagnostic, including E002 overconstraint and E003 missing coverage. Include a case where a valid package changes the author's meaning.
 - [ ] Add edit fixtures for unchanged input, paraphrases, changed numbers or negation, rejected defaults, stale baselines and rollback. Compare behavior and IDs rather than exact wording.

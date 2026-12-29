@@ -1,0 +1,711 @@
+[
+  {
+    "id": "minimal-package",
+    "rule": "0000",
+    "expect": "valid",
+    "changes": []
+  },
+  {
+    "id": "document-markers-and-comments",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "write": "---\nspec: gsp/0.1 # Core format\nid: example/greeting\nversion: \"1.0.0\"\nname: Greeting\nrequirements: requirements.yaml\nverification: acceptance.yaml\n...\n"}
+    ]
+  },
+  {
+    "id": "unknown-spec-before-field-validation",
+    "rule": "0001",
+    "expect": "unsupported",
+    "changes": [
+      {"path": "gsp.yaml", "find": "\"gsp/0.1\"", "replace": "\"gsp/9.0\""},
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nfuture_field: value\n"}
+    ]
+  },
+  {
+    "id": "missing-spec",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "spec: \"gsp/0.1\"\n", "replace": ""}
+    ]
+  },
+  {
+    "id": "nonstring-spec",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "\"gsp/0.1\"", "replace": "true"}
+    ]
+  },
+  {
+    "id": "missing-manifest-field",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": ""}
+    ]
+  },
+  {
+    "id": "unknown-manifest-field",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nprofile: standard\n"}
+    ]
+  },
+  {
+    "id": "package-id-components",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "example/greeting", "replace": "e1/greeting-2"}
+    ]
+  },
+  {
+    "id": "invalid-package-id",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "example/greeting", "replace": "example/Greeting"}
+    ]
+  },
+  {
+    "id": "version-leading-zero",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "\"1.0.0\"", "replace": "\"1.00.0\""}
+    ]
+  },
+  {
+    "id": "unquoted-version",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "\"1.0.0\"", "replace": "1.0.0"}
+    ]
+  },
+  {
+    "id": "large-version-component",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "\"1.0.0\"", "replace": "\"9007199254740992.0.0\""}
+    ]
+  },
+  {
+    "id": "unknown-target-and-capability-values",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\ntarget: {os: example-os, minimum_os: \"12.0\", arch: example-arch, toolchain: example-tools}\ncapabilities: [example-capability]\n"}
+    ]
+  },
+  {
+    "id": "empty-target-map",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\ntarget: {}\n"}
+    ]
+  },
+  {
+    "id": "unknown-target-key",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\ntarget: {os: example-os, platform: example-platform}\n"}
+    ]
+  },
+  {
+    "id": "nonstring-target-value",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\ntarget: {minimum_os: 12}\n"}
+    ]
+  },
+  {
+    "id": "nested-reference-path",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml", "replace": "verification: Records/Acceptance-v1_0.yaml"},
+      {"path": "Records/Acceptance-v1_0.yaml", "write": "checks:\n  - id: TEST-1\n    covers: [UI-1]\n    method: behavioral\n    given: A fresh installation with no existing preferences.\n    when: Launch the app.\n    then: The main window visibly displays Hello.\n"}
+    ]
+  },
+  {
+    "id": "unreferenced-yaml-is-data",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "unreferenced.yaml", "write": "[broken YAML\n"}
+    ]
+  },
+  {
+    "id": "guide-is-markdown",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nguide: GUIDE.md\n"},
+      {"path": "GUIDE.md", "write": "# Greeting\n\n[Launch instructions](https://example.invalid/launch)\n"}
+    ]
+  },
+  {
+    "id": "reused-structured-file-as-guide",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nguide: requirements.yaml\n"}
+    ]
+  },
+  {
+    "id": "missing-reference",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml", "replace": "verification: missing.yaml"}
+    ]
+  },
+  {
+    "id": "reference-case-mismatch",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml", "replace": "verification: Acceptance.yaml"}
+    ]
+  },
+  {
+    "id": "absolute-reference",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml", "replace": "verification: /acceptance.yaml"}
+    ]
+  },
+  {
+    "id": "parent-reference-segment",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml", "replace": "verification: records/../acceptance.yaml"},
+      {"path": "records/note.txt", "write": "Package notes\n"}
+    ]
+  },
+  {
+    "id": "dot-reference-segment",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml", "replace": "verification: ./acceptance.yaml"}
+    ]
+  },
+  {
+    "id": "empty-reference-segment",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml", "replace": "verification: records//acceptance.yaml"},
+      {"path": "records/acceptance.yaml", "write": "checks:\n  - id: TEST-1\n    covers: [UI-1]\n    method: behavioral\n    given: A fresh installation with no existing preferences.\n    when: Launch the app.\n    then: The main window visibly displays Hello.\n"}
+    ]
+  },
+  {
+    "id": "backslash-reference",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml", "replace": "verification: records\\acceptance.yaml"},
+      {"path": "records/acceptance.yaml", "write": "checks:\n  - id: TEST-1\n    covers: [UI-1]\n    method: behavioral\n    given: A fresh installation with no existing preferences.\n    when: Launch the app.\n    then: The main window visibly displays Hello.\n"}
+    ]
+  },
+  {
+    "id": "directory-reference",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml", "replace": "verification: records"},
+      {"path": "records/acceptance.yaml", "write": "checks:\n  - id: TEST-1\n    covers: [UI-1]\n    method: behavioral\n    given: A fresh installation with no existing preferences.\n    when: Launch the app.\n    then: The main window visibly displays Hello.\n"}
+    ]
+  },
+  {
+    "id": "disallowed-path-character",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml", "replace": "verification: \"acceptance notes.yaml\""}
+    ]
+  },
+  {
+    "id": "multiple-yaml-documents",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\n---\nextra: document\n"}
+    ]
+  },
+  {
+    "id": "malformed-flow-collection",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\ncapabilities: [example-capability\n"}
+    ]
+  },
+  {
+    "id": "yaml-directive",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "write": "%YAML 1.2\n---\nspec: \"gsp/0.1\"\nid: example/greeting\nversion: \"1.0.0\"\nname: Greeting\nrequirements: requirements.yaml\nverification: acceptance.yaml\n"}
+    ]
+  },
+  {
+    "id": "yaml-anchor",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: &title Greeting\n"}
+    ]
+  },
+  {
+    "id": "explicit-yaml-tag",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: !!str Greeting\n"}
+    ]
+  },
+  {
+    "id": "merge-key-as-quoted-key",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\npermissions: {\"<<\": []}\n"}
+    ]
+  },
+  {
+    "id": "duplicate-decoded-nested-key",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\ntarget: {os: first, \"o\\u0073\": second}\n"}
+    ]
+  },
+  {
+    "id": "empty-plain-scalar",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: # No value\n"}
+    ]
+  },
+  {
+    "id": "blank-unicode-string",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: \"\\t\\u00A0\\u3000\"\n"}
+    ]
+  },
+  {
+    "id": "nonbreaking-space-around-text",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: \"\\u00A0Greeting\\u00A0\"\n"}
+    ]
+  },
+  {
+    "id": "decoded-nul-character",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: \"Greet\\0ing\"\n"}
+    ]
+  },
+  {
+    "id": "decoded-surrogate",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: \"Greet\\uD800ing\"\n"}
+    ]
+  },
+  {
+    "id": "literal-unicode-line-separator",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: \"Greet\u2028ing\"\n"}
+    ]
+  },
+  {
+    "id": "escaped-unicode-line-characters",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: \"A\\u0085B\\u2028C\\u2029D\"\n"}
+    ]
+  },
+  {
+    "id": "block-scalar-is-string",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: |-\n  false\n"}
+    ]
+  },
+  {
+    "id": "folded-scalar-is-string",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: >-\n  2026-12-29\n  Greeting\n"}
+    ]
+  },
+  {
+    "id": "unquoted-reserved-word",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: YeS\n"}
+    ]
+  },
+  {
+    "id": "quoted-numeric-date",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting\n", "replace": "name: \"2026-12-29\"\n"}
+    ]
+  },
+  {
+    "id": "per-phase-permission-requests",
+    "rule": "0008",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\npermissions:\n  build: [example-request]\n  verify: []\n  runtime: [example-request]\n"}
+    ]
+  },
+  {
+    "id": "unknown-permission-phase",
+    "rule": "0008",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\npermissions: {deploy: [example-request]}\n"}
+    ]
+  },
+  {
+    "id": "permission-phase-must-be-list",
+    "rule": "0008",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\npermissions: {runtime: example-request}\n"}
+    ]
+  },
+  {
+    "id": "duplicate-permission-requests",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\npermissions: {build: [example-request, example-request]}\n"}
+    ]
+  },
+  {
+    "id": "optional-and-expected-requirements-with-coverage",
+    "rule": "0002",
+    "expect": "valid",
+    "changes": [
+      {"path": "requirements.yaml", "find": "    statement: On first launch, display Hello in the main window.\n", "replace": "    statement: On first launch, display Hello in the main window.\n  - id: UI-2\n    priority: SHOULD\n    statement: The main window displays a welcome icon.\n  - id: UI-3\n    priority: MAY\n    statement: The main window may also display a welcome subtitle.\n"},
+      {"path": "acceptance.yaml", "find": "    then: The main window visibly displays Hello.\n", "replace": "    then: The main window visibly displays Hello.\n  - id: TEST-2\n    covers: [UI-2]\n    method: visual\n    given: A fresh installation.\n    when: Launch the app.\n    then: The main window displays a welcome icon.\n  - id: TEST-3\n    covers: [UI-3]\n    method: visual\n    given: A fresh installation.\n    when: Launch the app.\n    then: The main window displays a welcome subtitle.\n"}
+    ]
+  },
+  {
+    "id": "uncovered-optional-requirement",
+    "rule": "0002",
+    "expect": "invalid",
+    "changes": [
+      {"path": "requirements.yaml", "find": "    statement: On first launch, display Hello in the main window.\n", "replace": "    statement: On first launch, display Hello in the main window.\n  - id: UI-2\n    priority: MAY\n    statement: The main window may also display a welcome icon.\n"}
+    ]
+  },
+  {
+    "id": "invalid-requirement-priority",
+    "rule": "0002",
+    "expect": "invalid",
+    "changes": [
+      {"path": "requirements.yaml", "find": "priority: MUST", "replace": "priority: must"}
+    ]
+  },
+  {
+    "id": "requirement-id-leading-zero",
+    "rule": "0002",
+    "expect": "invalid",
+    "changes": [
+      {"path": "requirements.yaml", "find": "UI-1", "replace": "UI-01"},
+      {"path": "acceptance.yaml", "find": "[UI-1]", "replace": "[UI-01]"}
+    ]
+  },
+  {
+    "id": "duplicate-requirement-id",
+    "rule": "0002",
+    "expect": "invalid",
+    "changes": [
+      {"path": "requirements.yaml", "find": "    statement: On first launch, display Hello in the main window.\n", "replace": "    statement: On first launch, display Hello in the main window.\n  - id: UI-1\n    priority: MAY\n    statement: The main window may also display a welcome icon.\n"}
+    ]
+  },
+  {
+    "id": "requirement-and-check-share-id",
+    "rule": "0002",
+    "expect": "invalid",
+    "changes": [
+      {"path": "acceptance.yaml", "find": "id: TEST-1", "replace": "id: UI-1"}
+    ]
+  },
+  {
+    "id": "unknown-requirement-field",
+    "rule": "0002",
+    "expect": "invalid",
+    "changes": [
+      {"path": "requirements.yaml", "find": "    statement: On first launch, display Hello in the main window.\n", "replace": "    statement: On first launch, display Hello in the main window.\n    implementation: preferred\n"}
+    ]
+  },
+  {
+    "id": "overlapping-check-coverage",
+    "rule": "0004",
+    "expect": "valid",
+    "changes": [
+      {"path": "requirements.yaml", "find": "    statement: On first launch, display Hello in the main window.\n", "replace": "    statement: On first launch, display Hello in the main window.\n  - id: UI-2\n    priority: MUST\n    statement: Place the first-launch greeting in the main window.\n"},
+      {"path": "acceptance.yaml", "find": "[UI-1]", "replace": "[UI-1, UI-2]"},
+      {"path": "acceptance.yaml", "find": "    then: The main window visibly displays Hello.\n", "replace": "    then: The main window visibly displays Hello.\n  - id: TEST-2\n    covers: [UI-2]\n    method: human\n    given: A fresh installation.\n    when: Launch the app and locate its greeting.\n    then: The greeting is in the main window.\n"}
+    ]
+  },
+  {
+    "id": "empty-check-sequence",
+    "rule": "0004",
+    "expect": "invalid",
+    "changes": [
+      {"path": "acceptance.yaml", "write": "checks: []\n"}
+    ]
+  },
+  {
+    "id": "duplicate-check-id",
+    "rule": "0002",
+    "expect": "invalid",
+    "changes": [
+      {"path": "acceptance.yaml", "find": "    then: The main window visibly displays Hello.\n", "replace": "    then: The main window visibly displays Hello.\n  - id: TEST-1\n    covers: [UI-1]\n    method: human\n    given: A fresh installation with no existing preferences.\n    when: Launch the app.\n    then: The main window visibly displays Hello.\n"}
+    ]
+  },
+  {
+    "id": "empty-check-coverage",
+    "rule": "0004",
+    "expect": "invalid",
+    "changes": [
+      {"path": "acceptance.yaml", "find": "[UI-1]", "replace": "[]"}
+    ]
+  },
+  {
+    "id": "repeated-covered-id",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "acceptance.yaml", "find": "[UI-1]", "replace": "[UI-1, UI-1]"}
+    ]
+  },
+  {
+    "id": "unknown-covered-id",
+    "rule": "0004",
+    "expect": "invalid",
+    "changes": [
+      {"path": "acceptance.yaml", "find": "[UI-1]", "replace": "[UI-1, UI-2]"}
+    ]
+  },
+  {
+    "id": "unknown-check-method",
+    "rule": "0004",
+    "expect": "invalid",
+    "changes": [
+      {"path": "acceptance.yaml", "find": "method: behavioral", "replace": "method: smoke"}
+    ]
+  },
+  {
+    "id": "missing-check-procedure-field",
+    "rule": "0004",
+    "expect": "invalid",
+    "changes": [
+      {"path": "acceptance.yaml", "find": "    then: The main window visibly displays Hello.\n", "replace": ""}
+    ]
+  },
+  {
+    "id": "boolean-choices",
+    "rule": "0003",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: [true, false]\n    default: false\n"},
+      {"path": "requirements.yaml", "find": "    statement: On first launch, display Hello in the main window.\n", "replace": "    statement: On first launch, display Hello and store the configured value.\n"},
+      {"path": "acceptance.yaml", "find": "    then: The main window visibly displays Hello.\n", "replace": "    then: The main window displays Hello and the configured value is stored.\n"}
+    ]
+  },
+  {
+    "id": "integer-bounds-and-signed-zero",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: [-9007199254740991, +0, +9007199254740991]\n    default: -0\n"},
+      {"path": "requirements.yaml", "find": "    statement: On first launch, display Hello in the main window.\n", "replace": "    statement: On first launch, display Hello and store the configured value.\n"},
+      {"path": "acceptance.yaml", "find": "    then: The main window visibly displays Hello.\n", "replace": "    then: The main window displays Hello and the configured value is stored.\n"}
+    ]
+  },
+  {
+    "id": "integer-above-upper-bound",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: [9007199254740992]\n    default: 9007199254740992\n"}
+    ]
+  },
+  {
+    "id": "integer-below-lower-bound",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: [-9007199254740992]\n    default: -9007199254740992\n"}
+    ]
+  },
+  {
+    "id": "duplicate-integers-by-value",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: [0, -0]\n    default: 0\n"}
+    ]
+  },
+  {
+    "id": "plain-integer-leading-zero",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: [01]\n    default: 01\n"}
+    ]
+  },
+  {
+    "id": "plain-fraction-with-leading-dot",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: [+.5]\n    default: +.5\n"}
+    ]
+  },
+  {
+    "id": "distinct-strings-and-quoted-parameter-name",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  \"on\":\n    description: Value stored on first launch.\n    choices: [\"true\", \"TRUE\", \"\\u00E9\", \"e\\u0301\"]\n    default: \"\\u00E9\"\n"},
+      {"path": "requirements.yaml", "find": "    statement: On first launch, display Hello in the main window.\n", "replace": "    statement: On first launch, display Hello and store the configured value.\n"},
+      {"path": "acceptance.yaml", "find": "    then: The main window visibly displays Hello.\n", "replace": "    then: The main window displays Hello and the configured value is stored.\n"}
+    ]
+  },
+  {
+    "id": "unquoted-reserved-name",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  on:\n    description: Value stored on first launch.\n    choices: [example]\n    default: example\n"}
+    ]
+  },
+  {
+    "id": "empty-choices",
+    "rule": "0003",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: []\n    default: example\n"}
+    ]
+  },
+  {
+    "id": "heterogeneous-choices",
+    "rule": "0003",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: [0, false]\n    default: 0\n"}
+    ]
+  },
+  {
+    "id": "default-matches-by-type",
+    "rule": "0003",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: [true, false]\n    default: \"false\"\n"}
+    ]
+  },
+  {
+    "id": "default-must-be-in-choices",
+    "rule": "0003",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  setting:\n    description: Value stored on first launch.\n    choices: [first, second]\n    default: third\n"}
+    ]
+  },
+  {
+    "id": "invalid-parameter-name",
+    "rule": "0003",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "verification: acceptance.yaml\n", "replace": "verification: acceptance.yaml\nconfiguration: configuration.yaml\n"},
+      {"path": "configuration.yaml", "write": "parameters:\n  bad-name:\n    description: Value stored on first launch.\n    choices: [example]\n    default: example\n"}
+    ]
+  },
+  {
+    "id": "duplicate-before-version-dispatch",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "write": "spec: gsp/0.2\nextension: [{a: 1, b: two}, {b: two, a: +1}]\n"}
+    ]
+  },
+  {
+    "id": "typed-values-before-version-dispatch",
+    "rule": "0001",
+    "expect": "unsupported",
+    "changes": [
+      {"path": "gsp.yaml", "write": "spec: gsp/0.2\nextension: [false, 0, [1, 2], [2, 1]]\n"}
+    ]
+  },
+  {
+    "id": "null-before-version-dispatch",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "write": "spec: gsp/0.2\nextension: null\n"}
+    ]
+  },
+  {
+    "id": "tabs-between-inline-tokens",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting", "replace": "name:\tGreeting\t# Comment\ncapabilities: [one,\ttwo]"}
+    ]
+  },
+  {
+    "id": "out-of-range-unicode-escape",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting", "replace": "name: \"\\U00110000\""}
+    ]
+  }
+]
