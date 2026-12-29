@@ -40,3 +40,9 @@ checks:
     given: Three complete lines before a truncated UTF-8 sequence.
     when: Feed bytes 61 0a 61 0a 61 0a c3 in hexadecimal.
     then: 'Exit 2 with empty standard output and exactly "invalid UTF-8\n" on standard error.'
+  - id: TEST-6
+    covers: [LINE-1, OUT-1]
+    method: behavioral
+    given: The first key contains one CR and is less frequent than the second.
+    when: 'Feed "\r\r\nx\nx\n\r\r\nx\nx\n\r".'
+    then: 'Exit zero with empty standard error and exactly "3\t\r\n4\tx\n" on standard output for every configuration.'

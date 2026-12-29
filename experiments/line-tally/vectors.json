@@ -75,6 +75,21 @@
     }
   },
   {
+    "id": "TEST-6",
+    "name": "one_cr_before_more_frequent_key",
+    "stdin_hex": "0d0d0a780a780a0d0d0a780a780a0d",
+    "default": {
+      "stdout_hex": "33090d0a3409780a",
+      "stderr_hex": "",
+      "exit": 0
+    },
+    "custom": {
+      "stdout_hex": "33090d0a3409780a",
+      "stderr_hex": "",
+      "exit": 0
+    }
+  },
+  {
     "id": "EXTRA-1",
     "name": "remove_only_one_cr_before_lf",
     "stdin_hex": "0d0d0a0d0d0a0d",
