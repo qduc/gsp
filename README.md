@@ -30,6 +30,7 @@ No generated build has been certified. The checker is a development aid for trus
 | [0008 · Trust](rfcs/0008-trust.md) | Who authorizes an action? |
 | [0009 · Distribution](rfcs/0009-distribution.md) | How could a registry deliver a package? |
 | [0010 · Interoperability](rfcs/0010-interoperability.md) | What can different agents exchange? |
+| [0011 · Intent compiler](rfcs/0011-intent-compiler.md) | How does a conversation become a reviewable GSP package? [Finalization checklist](rfcs/0011-checklist.md) |
 
 Read 0000–0004 and 0008 first. Composition and registry drafts explore future extensions. There is no archive format, hosted registry or agent runtime in this repo.
 
