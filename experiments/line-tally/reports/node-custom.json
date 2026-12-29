@@ -1,0 +1,69 @@
+{
+  "spec": "gsp-report/0.1",
+  "package": {
+    "id": "example/line-tally",
+    "version": "0.1.1",
+    "snapshot": "sha256:76b2535a279f576ef88ecd20b42f7203d5b2bbf311e2bd466b49628f34dd023b"
+  },
+  "configuration": {
+    "fold_ascii": true,
+    "minimum": 2
+  },
+  "target": {},
+  "environment": "Linux x86_64, Python 3.12.14 -I -B, Node.js v24.22.3 --permission. Byte-preserving pipes in temporary directories.",
+  "builder": "gpt-6.1-terra",
+  "source": "sha256:b3b04345e0cab1b9213b144bc35675de9e2f33493271cbdccfd0587f5aca7f03",
+  "artifact": "sha256:b3b04345e0cab1b9213b144bc35675de9e2f33493271cbdccfd0587f5aca7f03",
+  "run": "urn:uuid:875ca34d-81e8-4ed5-b5a9-a9b23ab46861",
+  "checks": [
+    {
+      "id": "TEST-1",
+      "result": "pass",
+      "observation": "One CommonJS file imports node:util only. I/O is limited to process standard streams. Reviewed embedded constants fold_ascii=true, minimum=2. No arguments, installation or network needed.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "node/custom.cjs"
+    },
+    {
+      "id": "TEST-2",
+      "result": "pass",
+      "observation": "empty_input, empty_crlf_and_lf_lines: exit status, stdout and stderr matched exactly.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "vectors.json and replay.py"
+    },
+    {
+      "id": "TEST-3",
+      "result": "pass",
+      "observation": "ordered_counts_and_unterminated_key: exit status, stdout and stderr matched exactly.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "vectors.json and replay.py"
+    },
+    {
+      "id": "TEST-4",
+      "result": "pass",
+      "observation": "exact_unicode_and_whitespace: exit status, stdout and stderr matched exactly.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "vectors.json and replay.py"
+    },
+    {
+      "id": "TEST-5",
+      "result": "pass",
+      "observation": "truncated_utf8_after_valid_lines: exit status, stdout and stderr matched exactly.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "vectors.json and replay.py"
+    },
+    {
+      "id": "TEST-6",
+      "result": "pass",
+      "observation": "one_cr_before_more_frequent_key: exit status, stdout and stderr matched exactly.",
+      "verifier": "Codex pilot coordinator",
+      "relationship": "associated",
+      "evidence": "vectors.json and replay.py"
+    }
+  ],
+  "limitations": "Shared coordinator and host. No independent verification claim. Five additional probes matched. No large-input measurements."
+}

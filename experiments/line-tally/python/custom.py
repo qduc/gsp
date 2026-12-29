@@ -8,19 +8,24 @@ ASCII_LOWERCASE = str.maketrans(
 )
 
 
-def main():
+def main() -> int:
     try:
-        source = sys.stdin.buffer.read().decode("utf-8")
+        input_text = sys.stdin.buffer.read().decode("utf-8")
     except UnicodeDecodeError:
         sys.stderr.buffer.write(b"invalid UTF-8\n")
         return 2
 
-    counts = {}
-    for line in source.replace("\r\n", "\n").split("\n"):
+    lines = input_text.split("\n")
+    final_index = len(lines) - 1
+    counts: dict[str, int] = {}
+    for index, line in enumerate(lines):
+        if index < final_index:
+            line = line.removesuffix("\r")
         if not line:
             continue
-        key = line.translate(ASCII_LOWERCASE) if FOLD_ASCII else line
-        counts[key] = counts.get(key, 0) + 1
+        if FOLD_ASCII:
+            line = line.translate(ASCII_LOWERCASE)
+        counts[line] = counts.get(line, 0) + 1
 
     for key, count in counts.items():
         if count >= MINIMUM:
