@@ -26,7 +26,7 @@ NAV = {
                        ("Reader study", "experiments/reader/README.md"),
                        ("CLI pilot", "experiments/line-tally/README.md"),
                        ("Browser pilot", "experiments/reading-list/README.md")],
-    "Project": [("Review guide", "docs/review.md"), ("Governance", "GOVERNANCE.md"),
+    "Project": [("Review guide", "docs/review.md"), ("Review record", "docs/review-record.md"), ("Governance", "GOVERNANCE.md"),
                 ("Licensing", "LICENSING.md"), ("Publication", "docs/release.md")],
 }
 MARK = """<svg viewBox="0 0 36 38" aria-hidden="true">

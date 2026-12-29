@@ -40,5 +40,14 @@ jobs:
           python3 tools/conformance.py -- node experiments/reader/check.cjs
       - name: Build documentation and check links
         run: python3 tools/site.py --check
+      - name: Check the revision and archive manifest
+        run: |
+          python3 tools/archive.py
+          unzip -q dist/gsp-*.zip -d dist/unpacked
+          cd dist/unpacked/gsp-*
+          test "$(cat REVISION.txt)" = "$GITHUB_SHA"
+          cmp REVISION.txt reading/REVISION.txt
+          cmp REVISION.txt source/site/revision.txt
+          sha256sum --check --quiet SHA256SUMS
       - name: Replay fixed Line Tally examples
         run: python3 experiments/line-tally/replay.py

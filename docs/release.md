@@ -44,7 +44,7 @@ Extract into an empty folder. The archive root contains `source/`, `reading/inde
 
 1. Review [the changes](../CHANGELOG.md) against the previous revision. Record the edition, rights decisions, review period and any material unresolved questions. Confirm that the reading copy and source identify the same revision.
 2. Generate the [offline site](../site/README.md) and archive the selected commit. Verify links and checksums after extracting into a clean location. Keep secrets, caches, dependency trees and private evidence out of release assets.
-3. After explicit approval, publish a signed annotated tag such as `v0.1.0-wd.1` and a prerelease referencing that commit. Publish the versioned reading copy and assets, including checksums and the full license terms. Preserve the original tag, bytes and permanent links. An error needs dated errata or a new revision.
+3. After explicit approval, publish a signed annotated tag such as `v0.1.0-wd.1` and a prerelease referencing that commit. Publish the versioned reading copy and assets, including checksums and the full license terms. Check that every separately distributed copy carries its own approved notices and texts. Preserve the original tag, bytes and permanent links. An error needs dated errata or a new revision.
 4. Open the public review with [the invitation](review-invitation.md) adapted to the actual URLs and closing date. Record each substantive concern, evidence, decision and unresolved objection. Reopen affected questions after material changes.
 
 ## Beyond the working draft

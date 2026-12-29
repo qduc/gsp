@@ -4,7 +4,7 @@ Give two coding agents the same package. They may choose different implementatio
 
 A **GSP** is a directory that describes software through its observable behavior, the settings a consumer can choose, the permissions a build may need and the checks a verifier can perform. It travels without a registry, an original implementation or a particular AI service.
 
-**0.1 · Candidate Public Working Draft 1** · [Read the specification](spec/0.1/README.md) · [Review the draft](docs/review.md) · [Publication status](docs/release.md)
+**0.1 · Candidate Public Working Draft 1** · [Read the specification](spec/0.1/README.md) · [Review the draft](docs/review.md) · [Review record](docs/review-record.md) · [Publication status](docs/release.md)
 
 This is a proposal for an open standard. No standards body has endorsed it. [Licensing and implementation rights](LICENSING.md) await a decision by the rights holders. The project does not certify implementations.
 

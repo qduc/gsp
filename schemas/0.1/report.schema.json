@@ -140,7 +140,9 @@
         ],
         "properties": {
           "checks": {
+            "type": "array",
             "items": {
+              "type": "object",
               "properties": {
                 "result": {
                   "enum": [
@@ -152,13 +154,18 @@
             }
           },
           "findings": {
+            "type": "array",
             "items": {
+              "type": "object",
               "properties": {
                 "result": {
                   "const": "blocked"
                 }
               }
             }
+          },
+          "limitations": {
+            "$ref": "#/$defs/text"
           }
         }
       }
@@ -174,7 +181,12 @@
       "then": {
         "required": [
           "limitations"
-        ]
+        ],
+        "properties": {
+          "limitations": {
+            "$ref": "#/$defs/text"
+          }
+        }
       }
     }
   ],
