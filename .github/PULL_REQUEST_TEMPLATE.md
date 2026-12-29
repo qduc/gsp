@@ -1,3 +1,5 @@
+**Working draft preparation** · Contribution terms are pending. Please keep feedback separate from material for incorporation until those terms are adopted.
+
 ## Decision under review
 
 Describe the change and link the issue or RFC for any effect on conformance, authority or interchange.

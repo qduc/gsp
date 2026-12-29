@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 import os
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 from urllib.parse import unquote, urlsplit
 
@@ -58,7 +59,19 @@ def output_path(rel):
     raise ValueError(f"Unsupported source link {rel}")
 
 
-def frame(title, prefix, body):
+def source_revision():
+    # Git substitutes the marker in source archives. A development build with
+    # pending changes must not attribute them to the previous commit.
+    marker = (ROOT / "site/revision.txt").read_text(encoding="ascii").strip()
+    if re.fullmatch("[0-9a-f]{40,64}", marker):
+        return marker
+    if (ROOT / ".git").exists():
+        if not subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT):
+            return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    return "unversioned preview"
+
+
+def frame(title, prefix, body, revision):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -75,7 +88,7 @@ def frame(title, prefix, body):
 <a href="{prefix}index.html#evidence">Evidence</a>
 <a href="https://github.com/qduc/gsp">GitHub →</a></nav></div></header>
 {body}
-<footer class="doc-foot"><div class="wrap foot"><span>Generative Software Package · Draft 0.1</span>
+<footer class="doc-foot"><div class="wrap foot"><span>Generative Software Package · Draft 0.1 · <a href="{prefix}REVISION.txt">{revision[:12] if len(revision) >= 40 else revision}</a></span>
 <a href="{prefix}GOVERNANCE.html">Governance</a><a href="{prefix}LICENSING.html">Licensing</a>
 <a href="{prefix}SECURITY.html">Security</a><a href="{prefix}docs/review.html">Review</a></div></footer>
 </body></html>
@@ -93,7 +106,7 @@ def sidebar(source, prefix):
     return '<nav class="sidebar" aria-label="Documentation">' + "".join(groups) + "</nav>"
 
 
-def render(path, dst):
+def render(path, dst, revision):
     source = path.relative_to(ROOT)
     output = output_path(source)
     prefix = "../" * (len(output.parts) - 1)
@@ -148,7 +161,7 @@ def render(path, dst):
 <main id="main"><article><div class="label">GSP / CANDIDATE DRAFT</div>{content}</article></main>
 <aside class="toc">{links}</aside></div>"""
     (dst / output).parent.mkdir(exist_ok=True, parents=True)
-    (dst / output).write_text(frame(title, prefix, body), encoding="utf-8")
+    (dst / output).write_text(frame(title, prefix, body, revision), encoding="utf-8")
 
 
 class Links(HTMLParser):
@@ -193,12 +206,14 @@ def build(dst):
     dst.mkdir(parents=True, exist_ok=True)
     if any(dst.iterdir()):
         raise ValueError(f"Choose an empty output folder: {dst}")
+    revision = source_revision()
+    (dst / "REVISION.txt").write_text(revision + "\n", encoding="ascii")
     (dst / "site").mkdir()
     (dst / "site/style.css").write_bytes((ROOT / "site/style.css").read_bytes())
     home = (ROOT / "site/home.html").read_text(encoding="utf-8")
-    (dst / "index.html").write_text(frame("Generative Software Package", "", home), encoding="utf-8")
+    (dst / "index.html").write_text(frame("Generative Software Package", "", home, revision), encoding="utf-8")
     for path in documents():
-        render(path, dst)
+        render(path, dst, revision)
     verify(dst)
 
 

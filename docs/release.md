@@ -34,6 +34,12 @@ python3 experiments/line-tally/replay.py
 
 Run the separate [browser exercise](../experiments/reading-list/README.md) with its additional prerequisites. Record actual tool versions, skipped or blocked checks and the disposition of every difference. A limited browser run and the native macOS example do not establish cross-platform conformance. Verify that the examples still match their recorded reports. Preserve old reports and create fresh runs for changed artifacts.
 
+## Build a review archive
+
+From a clean Git checkout with the site dependencies installed, run `python3 tools/archive.py`. The tool reads one trusted commit, builds the reading copy from its exported files and writes a fresh ZIP under `dist/`. It prints the ZIP digest. No tag or network publication is involved.
+
+Extract into an empty folder. The archive root contains `source/`, `reading/index.html`, `REVISION.txt` and `SHA256SUMS`. Run `sha256sum --check SHA256SUMS` there. Compare the revision in both trees with the intended commit. Compare the external ZIP digest through a trusted channel. A matching internal manifest detects accidental changes and cannot authenticate the publisher. Run the preflight from the extracted source as a final check.
+
 ## Freeze and announce
 
 1. Review [the changes](../CHANGELOG.md) against the previous revision. Record the edition, rights decisions, review period and any material unresolved questions. Confirm that the reading copy and source identify the same revision.
