@@ -1,0 +1,13 @@
+spec: "gsp/0.1"
+id: example/reading-list
+version: "0.1.0"
+name: Reading List
+capabilities: [filesystem, browser, loopback-static-server]
+permissions:
+  build: [workspace-write]
+  verify: [serve-loopback, use-disposable-browser-profile]
+  runtime: [load-loopback-assets, origin-storage]
+requirements: requirements.yaml
+verification: acceptance.yaml
+configuration: configuration.yaml
+guide: README.md

@@ -1,0 +1,85 @@
+checks:
+  - id: TEST-1
+    covers: [APP-1]
+    method: integration
+    given: >-
+      The exact artifact on a loopback-only static server, a fresh desktop browser profile and a network boundary blocking non-loopback access.
+    when: >-
+      Record app-initiated requests from the initial load through adding, changing status, filtering, removing and reloading.
+      Inspect the delivered assets for other app destinations and permission requests.
+    then: >-
+      The app loads and the actions work. The app requests only packaged static assets at the serving origin.
+      It requests no other destinations, account access or extra grants.
+  - id: TEST-2
+    covers: [LIST-1]
+    method: behavioral
+    given: An empty list with All selected.
+    when: >-
+      Submit a title containing only spaces. Then submit Diary with surrounding spaces, the literal title <em>Draft</em>, and Diary a second time.
+    then: >-
+      The spaces-only submission shows visible feedback and adds nothing. The list contains three unread entries in submission order.
+      The Diary titles have no surrounding spaces. The middle entry visibly includes the angle brackets and tag text.
+  - id: TEST-3
+    covers: [LIST-2]
+    method: behavioral
+    given: Two unread entries both titled Diary, with All selected.
+    when: Mark the second entry read, observe both statuses, then change the second entry back to unread.
+    then: The first entry stays unread. The second shows read after the first action and unread after the second action.
+  - id: TEST-4
+    covers: [LIST-3]
+    method: behavioral
+    given: Two entries both titled Diary with different statuses, All selected and the recorded confirm_removal value.
+    when: >-
+      Request removal of the read entry. If confirmation is configured, observe the list before answering, cancel once,
+      then request the same removal and confirm it.
+    then: >-
+      With confirm_removal true, both entries remain until confirmation, including after cancellation. With confirm_removal false,
+      removal takes effect on the first activation without a confirmation step. In either case only the targeted read entry is removed.
+  - id: TEST-5
+    covers: [VIEW-1]
+    method: behavioral
+    given: >-
+      The recorded configuration and three entries added in this order, with Memo unread, Notes read and Draft unread.
+    when: >-
+      Select Read and reload. Visit All, Read and Unread. Return to Read, add Article and observe the list.
+      Select Unread and remove Article using the configured flow. Mark Draft read, select Read, change Draft back to unread and return to All.
+    then: >-
+      Reload selects the configured filter and shows its matching entries. Before adding Article, All shows Memo, Notes and Draft,
+      Read shows Notes, and Unread shows Memo then Draft. Adding Article leaves the Read results unchanged and places Article last in Unread.
+      Its removal drops it from Unread.
+      Marking Draft read drops it from Unread and places it after Notes in Read. Marking it unread drops it from Read again.
+      All ends with Memo, Notes and Draft in that order.
+  - id: TEST-6
+    covers: [DATA-1]
+    method: integration
+    given: A fresh browser profile, a fixed loopback origin and the recorded configuration.
+    when: >-
+      Open the app and observe the empty list. Add Memo, Notes and Draft, mark Notes read and remove Memo using the configured flow.
+      Reload, select All, then fully close and reopen the browser at the same origin with the same profile and select All again.
+    then: >-
+      The first launch is empty. After reload and again after reopening, Notes is read and Draft is unread. Memo is absent.
+  - id: TEST-7
+    covers: [DATA-2]
+    method: integration
+    given: >-
+      Saved entries Memo and Notes and a tester-controlled browser fixture that makes writes to the artifact's origin storage fail
+      while existing data stays readable.
+    when: >-
+      With All selected and write failure active, try to mark Memo read, remove Notes using the configured flow and add Draft.
+      Observe after each attempt. Restore writes and retry the add with the retained title.
+    then: >-
+      Each failed write shows a visible save error and preserves the saved entries and statuses. The Draft title remains available after
+      the failed add, and retry adds Draft once.
+  - id: TEST-8
+    covers: [A11Y-1]
+    method: human
+    given: >-
+      The artifact with the recorded configuration, two distinctly titled entries, and a tester with keyboard access and a screen reader
+      or browser accessibility inspector.
+    when: >-
+      Use the keyboard alone to add an entry, visit all three filters, mark an entry read in Unread, change it back to unread in Read,
+      and remove an entry in All. If prompted, cancel once and then confirm. Inspect the names of the controls, the active filter,
+      and the statuses and action targets of the entries.
+    then: >-
+      All actions are reachable and operable with visible focus. The control names, selected filter, read statuses and affected entries are
+      discernible through assistive technology. Focus stays on a visible control after a status change or removal removes the original control.

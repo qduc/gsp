@@ -1,0 +1,9 @@
+parameters:
+  initial_filter:
+    description: Which status filter is selected on every page load. All includes every entry and Unread includes only unread entries.
+    choices: ["all", "unread"]
+    default: "all"
+  confirm_removal:
+    description: Whether removing an entry requires explicit confirmation before it is saved.
+    choices: [true, false]
+    default: true

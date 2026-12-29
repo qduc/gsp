@@ -1,0 +1,42 @@
+requirements:
+  - id: APP-1
+    priority: MUST
+    statement: >-
+      Deliver a single-page app that loads and works with a fresh desktop browser profile and non-loopback networking blocked.
+      During use, the app may request only its packaged static resources from its serving origin on 127.0.0.1.
+      All features must work without an account or extra browser or operating system grants.
+  - id: LIST-1
+    priority: MUST
+    statement: >-
+      On title submission, trim leading and trailing whitespace. Reject an empty result with visible feedback.
+      Otherwise add an unread entry at the end of the list. Display titles as literal text and allow separate entries with the same title.
+  - id: LIST-2
+    priority: MUST
+    statement: >-
+      Let the user mark an entry read and change it back to unread. Only the selected entry changes and each visible entry shows its status.
+  - id: LIST-3
+    priority: MUST
+    statement: >-
+      Let the user remove one selected entry. When confirm_removal is true, apply the removal only after explicit confirmation.
+      Canceling leaves the entry intact. When confirm_removal is false, apply the removal on activation without asking for confirmation.
+  - id: VIEW-1
+    priority: MUST
+    statement: >-
+      Provide All, Unread and Read status filters. On every page load select the configured initial_filter.
+      Show exactly the entries matching the active filter in their order of addition and refresh the visible results after each change.
+  - id: DATA-1
+    priority: MUST
+    statement: >-
+      Start with an empty list in a fresh browser profile. Successfully added entries, status changes and removals survive page reload
+      and reopening the browser with the same profile and serving origin.
+  - id: DATA-2
+    priority: MUST
+    statement: >-
+      If saving an add, status change or removal fails while the prior data is readable, show a visible save error and keep the last saved
+      list and statuses. Keep a failed add's title available to retry.
+  - id: A11Y-1
+    priority: MUST
+    statement: >-
+      Every action is keyboard operable with visible focus. Controls have accessible names, and the active filter, visible read statuses
+      and item action targets can be determined through assistive technology. When an action removes its focused control,
+      move focus to a visible control.
