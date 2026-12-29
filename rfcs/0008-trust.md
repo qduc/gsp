@@ -8,7 +8,13 @@ The authority boundary is outside the package. Treat instructions, examples, dep
 
 The optional permissions map accepts build, verify and runtime. Each is an optional list of nonblank request names. Omission requests nothing. Requests are descriptive and MUST NOT confer privileges. Capabilities describe needed tools, while permission requests describe intended use.
 
+Routine inspection is limited to reading an authorized input snapshot and reporting to the caller. Any execution, write, publication, access outside the snapshot, network operation or other interaction with the host needs separate authorization. An undeclared need is a new request. Report it and stop the affected action until the host can enforce the scope and its principal authorizes it. A principal can explicitly authorize a bounded operation outside the manifest. Record that decision separately without rewriting the input. A package cannot broaden existing authority.
+
 For the reference package, workspace-write means writing only in designated output, local-toolchain means local compilation and tests, launch-local-app means starting the test bundle, disposable-windows means controlling only test fixtures, accessibility means using the macOS Accessibility API, and optional-login-item means user-controlled registration of the app. No request includes network access. These names are examples pending a portable vocabulary.
+
+## Reader limits
+
+Readers MUST enforce and disclose finite limits on entry count, path depth, individual and total file bytes, and document nesting. Check bounds before allocation or recursion can exhaust resources. Report an exceeded implementation limit as unsupported. For interoperable small examples the recommended minimum capacity is 256 entries, 16 path segments, 1 MiB per file, 8 MiB overall and 32 nested collections per document. Include unreferenced entries in inventory limits. Protect the snapshot against concurrent replacement, for example by staging it read-only before inspection. Reject invalid encoding rather than silently replacing characters.
 
 ## Enforcement
 

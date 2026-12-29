@@ -1,0 +1,4 @@
+requirements:
+  - id: UI-1
+    priority: MUST
+    statement: On first launch, display Hello in the main window.

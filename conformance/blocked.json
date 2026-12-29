@@ -1,0 +1,25 @@
+{
+  "spec": "gsp-report/0.1",
+  "package": {
+    "id": "example/greeting",
+    "version": "1.0.0",
+    "snapshot": "sha256:29b1e9403b904648ac31cfceaa8aa4fe8fb65601d0a8cefa06a362d360f8b43e"
+  },
+  "configuration": {},
+  "target": {},
+  "environment": "Illustrative headless environment",
+  "builder": "Example builder",
+  "source": null,
+  "artifact": null,
+  "run": "urn:uuid:3fd61a64-2193-4c76-80bf-1b4dcd257c96",
+  "checks": [
+    {
+      "id": "TEST-1",
+      "result": "blocked",
+      "observation": "The builder had no authorized output directory. There is no application to launch.",
+      "verifier": "Example reviewer",
+      "relationship": "unknown"
+    }
+  ],
+  "limitations": "Synthetic example. No source or artifact was produced."
+}

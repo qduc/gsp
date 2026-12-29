@@ -1,0 +1,7 @@
+checks:
+  - id: TEST-1
+    covers: [UI-1]
+    method: behavioral
+    given: A fresh installation with no existing preferences.
+    when: Launch the app.
+    then: The main window visibly displays Hello.

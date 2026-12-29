@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GSP 0.1 · Verification",
+  "type": "object",
+  "required": [
+    "checks"
+  ],
+  "properties": {
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+      "not": {
+        "pattern": "\\u0000"
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?:[A-Z][A-Z0-9]*-[1-9][0-9]*)(?![\\s\\S])"
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "id",
+        "covers",
+        "method",
+        "given",
+        "when",
+        "then"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "covers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "method": {
+          "enum": [
+            "static",
+            "unit",
+            "integration",
+            "behavioral",
+            "visual",
+            "performance",
+            "human"
+          ]
+        },
+        "given": {
+          "$ref": "#/$defs/text"
+        },
+        "when": {
+          "$ref": "#/$defs/text"
+        },
+        "then": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

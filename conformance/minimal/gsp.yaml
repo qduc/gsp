@@ -1,0 +1,6 @@
+spec: "gsp/0.1"
+id: example/greeting
+version: "1.0.0"
+name: Greeting
+requirements: requirements.yaml
+verification: acceptance.yaml

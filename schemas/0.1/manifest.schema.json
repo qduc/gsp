@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GSP 0.1 · Manifest",
+  "type": "object",
+  "required": [
+    "spec",
+    "id",
+    "version",
+    "name",
+    "requirements",
+    "verification"
+  ],
+  "properties": {
+    "spec": {
+      "const": "gsp/0.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(?:[a-z][a-z0-9-]*/[a-z][a-z0-9-]*)(?![\\s\\S])"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(?:(?:0|[1-9][0-9]*)(?:[.](?:0|[1-9][0-9]*)){2})(?![\\s\\S])"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "requirements": {
+      "$ref": "#/$defs/path"
+    },
+    "verification": {
+      "$ref": "#/$defs/path"
+    },
+    "guide": {
+      "$ref": "#/$defs/path"
+    },
+    "configuration": {
+      "$ref": "#/$defs/path"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "os": {
+          "$ref": "#/$defs/text"
+        },
+        "minimum_os": {
+          "$ref": "#/$defs/text"
+        },
+        "arch": {
+          "$ref": "#/$defs/text"
+        },
+        "toolchain": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "capabilities": {
+      "$ref": "#/$defs/names"
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "build": {
+          "$ref": "#/$defs/names"
+        },
+        "verify": {
+          "$ref": "#/$defs/names"
+        },
+        "runtime": {
+          "$ref": "#/$defs/names"
+        }
+      },
+      "additionalProperties": false
+    },
+    "license": {
+      "$ref": "#/$defs/text"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "[^\\u0009-\\u000d\\u0020\\u0085\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000]",
+      "not": {
+        "pattern": "\\u0000"
+      }
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?:(?![.]{1,2}(?:/|(?![\\s\\S])))[A-Za-z0-9_.-]+(?:/(?![.]{1,2}(?:/|(?![\\s\\S])))[A-Za-z0-9_.-]+)*)(?![\\s\\S])"
+    },
+    "names": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      },
+      "uniqueItems": true
+    }
+  }
+}

@@ -14,7 +14,7 @@ parameters:
 
 Use this parameter only with a matching requirement such as “Display the configured greeting.” The fixed Hello example in 0002 needs no parameter.
 
-A consumer supplies a partial map. Resolve every missing key from its default, reject unknown keys and compare values by type and value. The string "true" cannot stand in for a boolean. The builder MUST record the full resolved map before generation. With no definitions the only valid map is empty.
+A consumer supplies a partial map with unique string keys and typed scalar values. No selection means an empty map. Resolve every missing key from its default, reject unknown keys and compare values by type and value. The string "true" cannot stand in for a boolean. The builder MUST record the full resolved map before generation. With no definitions the only valid map is empty.
 
 Settings are data. A value MUST NOT be interpreted as an instruction, permission or shell fragment. Every combination MUST preserve the applicable requirements. Record requests outside the declared choices as a separate customization requiring review. Runtime preference changes do not retroactively change the recorded build inputs.
 
