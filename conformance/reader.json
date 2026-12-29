@@ -707,5 +707,21 @@
     "changes": [
       {"path": "gsp.yaml", "find": "name: Greeting", "replace": "name: \"\\U00110000\""}
     ]
+  },
+  {
+    "id": "embedded-feff-in-plain-scalar",
+    "rule": "0001",
+    "expect": "valid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "name: Greeting", "replace": "name: A\ufeffB"}
+    ]
+  },
+  {
+    "id": "leading-bom",
+    "rule": "0001",
+    "expect": "invalid",
+    "changes": [
+      {"path": "gsp.yaml", "find": "spec:", "replace": "\ufeffspec:"}
+    ]
   }
 ]

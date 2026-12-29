@@ -48,7 +48,7 @@ function inventory(root) {
         const stat = fs.lstatSync(absolute, { bigint: true });
         requireRule(stat.isDirectory() || (stat.isFile() && stat.nlink === 1n),
           key, 'expected a directory or singly linked regular file');
-        requireLimit(stat.dev === rootStat.dev, key, 'mounted filesystem inside snapshot');
+        requireRule(stat.dev === rootStat.dev, key, 'mounted filesystem inside snapshot');
         entries.set(key, { absolute, stat });
         if (stat.isDirectory()) {
           scan(absolute, key + '/', depth + 1);
@@ -169,12 +169,11 @@ function* boundedTokens(source, stage) {
     const type = rawScalarNext ? null : CST.tokenType(lexeme);
     rawScalarNext = lexeme === CST.SCALAR;
     requireRule(!forbiddenTokens.has(type), stage, `forbidden YAML token ${type}`);
-    const quoted = type === 'double-quoted-scalar' || type === 'single-quoted-scalar';
-    requireRule(quoted || !lexeme.includes('\uFEFF'), stage, 'unexpected byte order mark');
     if (type === 'double-quoted-scalar') {
       for (const [, four, eight] of lexeme.matchAll(/\\(?:u([0-9a-fA-F]{4})|U([0-9a-fA-F]{8})|[\s\S])/g)) {
         const point = Number.parseInt(four ?? eight, 16);
-        requireRule(!(point >= 0xD800 && point <= 0xDFFF), stage, 'surrogate code point escape');
+        requireRule(!(point > 0x10FFFF || (point >= 0xD800 && point <= 0xDFFF)),
+          stage, 'invalid Unicode scalar escape');
       }
     }
     yield* parser.next(lexeme);

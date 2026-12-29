@@ -18,7 +18,7 @@ python3 tools/conformance.py -- ruby --disable-gems tools/check.rb
 python3 tools/conformance.py -- python3 tools/gsp.py validate
 ```
 
-For the second command install the [Python dependencies](../tools/README.md#inspect-and-resolve-with-python) first. The current suite has 85 cases covering 20 valid, 63 invalid and 2 unsupported directories. Preserve disagreements with the fixture ID and exact reader version.
+For the second command install the [Python dependencies](../tools/README.md#inspect-and-resolve-with-python) first. The current suite has 87 cases covering 21 valid, 64 invalid and 2 unsupported directories. Preserve disagreements with the fixture ID and exact reader version. See the [blinded Node reader exercise](../experiments/reader/README.md) for two examples.
 
 ## Resolver
 
