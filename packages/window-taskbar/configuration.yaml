@@ -1,0 +1,21 @@
+parameters:
+  row_height:
+    description: Initial single-row height including outer padding, in points.
+    choices: [38, 46, 54, 62, 70]
+    default: 46
+  minimum_width:
+    description: Initial minimum width of a titled button in points.
+    choices: [78, 101, 130]
+    default: 78
+  maximum_rows:
+    description: Initial cap on rows before overflow.
+    choices: [1, 2, 3]
+    default: 2
+  keep_visible:
+    description: Initial selection policy when windows exceed capacity.
+    choices: [frequent, manual]
+    default: frequent
+  badges:
+    description: Initially mirror Dock status labels.
+    choices: [true, false]
+    default: true

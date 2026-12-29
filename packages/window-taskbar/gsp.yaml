@@ -1,0 +1,18 @@
+spec: "gsp/0.1"
+id: duc/window-taskbar
+version: "0.1.0"
+name: Window Taskbar
+target:
+  os: macos
+  minimum_os: "14.0"
+  arch: arm64
+  toolchain: Swift 6
+capabilities: [filesystem, shell, native-build]
+permissions:
+  build: [workspace-write, local-toolchain]
+  verify: [workspace-write, local-toolchain, launch-local-app, disposable-windows, accessibility, optional-login-item]
+  runtime: [accessibility, optional-login-item]
+requirements: requirements.yaml
+verification: acceptance.yaml
+configuration: configuration.yaml
+guide: README.md

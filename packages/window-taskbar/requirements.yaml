@@ -1,0 +1,40 @@
+requirements:
+  - id: APP-1
+    priority: MUST
+    statement: Build a dependency-free Swift 6 AppKit accessory app for Apple Silicon macOS 14+ using public APIs. Show a nonactivating shelf centered at the usable bottom of the primary display.
+  - id: APP-2
+    priority: MUST
+    statement: With Accessibility unavailable, explain the need, offer Open Settings and Quit, and recover after authorization. Require no screen capture or network access.
+  - id: WIN-1
+    priority: MUST
+    statement: Give each exposed standard window of regular apps a distinct action, even with missing, duplicate or changing titles. Keep exposed minimized windows. Preserve existing order and append arrivals.
+  - id: WIN-2
+    priority: MUST
+    statement: Retain last known windows on transient scan failure. Remove confirmed closures and never transfer identity across process instances.
+  - id: WIN-3
+    priority: MUST
+    statement: Click to activate the exact target, restoring minimized or hidden targets. Minimize only after confirming live app and window focus. Never substitute a sibling.
+  - id: WIN-4
+    priority: MUST
+    statement: Middle click or Close Window requests closure of that window alone. Quit App requests ordinary termination of its owner and respects save prompts.
+  - id: BAR-1
+    priority: MUST
+    statement: Show an icon for a lone window and add titles for siblings. Show full titles on hover, use the app name for blank titles, underline focus and dim minimized windows.
+  - id: BAR-2
+    priority: MUST
+    statement: Shrink titled buttons before adding rows upward. Respect minimum width and maximum rows. Keep surplus windows actionable by full title in a native overflow menu.
+  - id: BAR-3
+    priority: MUST
+    statement: Support cross-row drag and Move Left or Right. Preserve relative order during refresh, and keep menu and drag targets stable until interaction ends.
+  - id: BAR-4
+    priority: MUST
+    statement: Offer manual and frequent visibility policies. In frequent mode favor recent switches and new arrivals. Move to Bar promotes the latest choice. Preserve relative order within selected windows.
+  - id: SET-1
+    priority: MUST
+    statement: Initialize settings from the resolved configuration. Apply changes immediately and persist settings and per-app Automatic, Icon Only, Icon and Title, and Always in overflow rules. Restore Defaults clears overrides.
+  - id: SET-2
+    priority: SHOULD
+    statement: When enabled, mirror Dock labels on only the first visible button per app. Cap counts at 99+ and use a dot for nonnumeric labels. Stop polling when disabled.
+  - id: SET-3
+    priority: SHOULD
+    statement: Offer optional Start at Login in the installed app. Do not change it when restoring shelf defaults.

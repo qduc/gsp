@@ -1,0 +1,85 @@
+checks:
+  - id: TEST-1
+    covers: [APP-1]
+    method: static
+    given: A clean checkout and the declared toolchain.
+    when: Build the release bundle and inspect source, dependencies, Mach-O and Info.plist.
+    then: Build succeeds using Swift 6, AppKit and public system APIs only. The app supports arm64, targets macOS 14 and sets LSUIElement.
+  - id: TEST-2
+    covers: [APP-1, BAR-1]
+    method: visual
+    given: An authorized session with one focused disposable document and a second app.
+    when: Launch the bundle through Finder, inspect Cmd+Tab and hover over the lone icon. Add a sibling with a long title and minimize it.
+    then: Shelf is centered at the primary usable bottom, absent from Cmd+Tab. Hover reveals full text without stealing focus. Both siblings gain titles. The focused window is underlined and the minimized one dimmed.
+  - id: TEST-3
+    covers: [APP-2]
+    method: integration
+    given: An isolated account without a prior grant, offline. A human controls permissions.
+    when: Launch, use Quit, relaunch, open Settings and have the tester grant only Accessibility. Inspect source for permission and network use.
+    then: Explanation, Quit and the Settings shortcut work. Windows become available without a rebuild or other permission. No network dependency or capture API is present.
+  - id: TEST-4
+    covers: [WIN-1, BAR-1]
+    method: behavioral
+    given: A disposable app exposing two windows with the same title and one blank title.
+    when: Rename the second, minimize the first, then open a fourth. Activate each by its button.
+    then: The first three retain position and separate targets, the blank uses the app name, the minimized entry persists and the fourth appends.
+  - id: TEST-5
+    covers: [WIN-2]
+    method: unit
+    given: Two handles A and B for one process instance.
+    when: Inject a failed scan, then confirm B closed, then simulate a new process with the same PID and a reused A handle.
+    then: Both survive the failure, only A survives closure and the new process receives a fresh identity.
+  - id: TEST-6
+    covers: [WIN-3]
+    method: behavioral
+    given: Two disposable windows A and B, with B focused.
+    when: Click A twice, restore A by clicking again, hide its app and select B.
+    then: A comes forward, minimizes and restores in sequence. Selecting B unhides the app and focuses B. No sibling is minimized by mistake.
+  - id: TEST-7
+    covers: [WIN-3]
+    method: unit
+    given: A cached focus of A with a live focus of B.
+    when: Dispatch a click for A and record emitted commands. Repeat with focus lookup unavailable.
+    then: Neither path emits a minimize for either window.
+  - id: TEST-8
+    covers: [WIN-4]
+    method: behavioral
+    given: A disposable app with three test documents, the last containing an unsaved edit.
+    when: Middle click the first, use Close Window on the second and choose Quit App on the third. Cancel the save prompt.
+    then: Only the requested documents close. The last stays open with its edit intact.
+  - id: TEST-9
+    covers: [BAR-2, BAR-3]
+    method: behavioral
+    given: Two rows allowed, 130 pt minimum and many titled disposable windows.
+    when: Add windows one at a time through overflow. Drag across rows during refresh, move left and right, then open overflow and have the fixture rename a listed target before selecting it.
+    then: Buttons shrink before wrapping upward, never below 130 pt. A third row never appears. Manual order survives refresh. Native menu shows full titles and selects the original target.
+  - id: TEST-10
+    covers: [BAR-4]
+    method: unit
+    given: Manual order A B C D, capacity two, all initially known.
+    when: Switch repeatedly between D and B, poll unchanged focus, add E, then promote A followed by C (observe each promotion before continuing). Compare manual policy without promotions.
+    then: Frequent mode shows B D in that order before E. Polls do not change ranking. E receives temporary priority. C replaces A as promotion. Manual mode initially shows A B.
+  - id: TEST-11
+    covers: [SET-1]
+    method: behavioral
+    given: A clean preference domain and the recorded build choices.
+    when: Compare initial values, change every control, cycle all per-app modes with two siblings, leave Always in overflow selected, relaunch and restore defaults.
+    then: Initial values match the build. Changes apply immediately. Icon Only keeps distinct icons, Icon and Title keeps lone titles, Automatic adapts, overflow retains both in the menu. Choices survive relaunch and reset clears the overrides.
+  - id: TEST-12
+    covers: [SET-2]
+    method: integration
+    given: Two visible siblings with a disposable Dock label and badges enabled.
+    when: Set labels 7, 120 and ! in turn, wait for refresh, reverse order and disable badges. Trace Dock reads.
+    then: Only the first visible sibling shows 7, 99+ and a dot respectively. Badge follows reordering. Disabling clears badges and stops new reads.
+  - id: TEST-13
+    covers: [SET-3]
+    method: human
+    given: A tester-approved installation in an isolated account with login disabled.
+    when: Enable Start at Login, reset shelf preferences, sign in again, then disable and repeat.
+    then: System registration survives reset. The app starts on the first login only. The original disabled state is restored.
+  - id: TEST-14
+    covers: [BAR-4]
+    method: behavioral
+    given: Frequent mode, one row, at least two visible buttons and three overflow windows.
+    when: Choose Move to Bar for an overflow window, switch among other windows repeatedly, then promote a different overflow window.
+    then: The first selection stays visible through switching. The second selection takes priority after promotion. Other visible windows retain relative order.
