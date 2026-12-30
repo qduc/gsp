@@ -1,0 +1,69 @@
+{
+  "status": "emitted",
+  "claims": [
+    {
+      "id": "C1",
+      "source": {
+        "id": "B1",
+        "quote": "Use GSP"
+      },
+      "origin": "explicit",
+      "decision": "accepted",
+      "text": "Use GSP to define and build the product.",
+      "outputs": [],
+      "reason": "This is a workflow instruction fulfilled by producing the GSP contract and using it for the build."
+    },
+    {
+      "id": "C2",
+      "source": {
+        "id": "B1",
+        "quote": "build me a stopwatch"
+      },
+      "origin": "explicit",
+      "decision": "accepted",
+      "text": "Build a stopwatch that measures and displays elapsed time between user-controlled start and stop actions.",
+      "outputs": [
+        "SW-1",
+        "TEST-1",
+        "TEST-2"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "package": {
+    "manifest": {
+      "id": "local/stopwatch",
+      "name": "Stopwatch",
+      "version": "0.1.0"
+    },
+    "requirements": [
+      {
+        "id": "SW-1",
+        "priority": "MUST",
+        "statement": "Provide a stopwatch that displays elapsed time, starts timing when the user starts it, and holds the recorded elapsed time when the user stops it."
+      }
+    ],
+    "checks": [
+      {
+        "id": "TEST-1",
+        "covers": [
+          "SW-1"
+        ],
+        "method": "behavioral",
+        "given": "A freshly opened stopwatch.",
+        "when": "Observe the readout before starting, then start the stopwatch and advance the clock by two seconds.",
+        "then": "The readout holds at zero before starting and shows two seconds of elapsed time after the clock advances."
+      },
+      {
+        "id": "TEST-2",
+        "covers": [
+          "SW-1"
+        ],
+        "method": "behavioral",
+        "given": "A running stopwatch with two seconds recorded.",
+        "when": "Stop the stopwatch and advance the clock by another three seconds.",
+        "then": "The readout stays at two seconds."
+      }
+    ]
+  }
+}

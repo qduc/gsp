@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="stopwatch.css">
+  <script src="stopwatch.js" defer></script>
+</head>
+<body>
+  <main class="stopwatch" data-state="ready">
+    <header class="heading">
+      <h1>Stopwatch</h1>
+    </header>
+
+    <div class="dial">
+      <div class="dial-ring" aria-hidden="true"></div>
+      <p class="status" role="status" id="status">Ready</p>
+      <div class="time" role="timer" aria-live="off" id="readout">
+        <div class="time-digits" aria-hidden="true">
+          <div class="time-unit">
+            <span class="whole" id="minutes">00</span>
+            <span class="unit-label">min</span>
+          </div>
+          <span class="separator">:</span>
+          <div class="time-unit">
+            <span class="whole" id="seconds">00</span>
+            <span class="unit-label">sec</span>
+          </div>
+          <span class="decimal-mark">.</span>
+          <div class="time-unit time-unit-fraction">
+            <span class="fraction" id="hundredths">00</span>
+            <span class="unit-label">1/100</span>
+          </div>
+        </div>
+        <span class="sr-only" id="spoken-time">0 minutes, 0 seconds, 0 hundredths</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="primary" type="button" id="toggle">Start</button>
+      <button class="secondary" type="button" id="reset" disabled>Reset</button>
+    </div>
+    <noscript>Enable JavaScript to use the stopwatch.</noscript>
+  </main>
+</body>
+</html>

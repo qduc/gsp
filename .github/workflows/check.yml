@@ -29,9 +29,12 @@ jobs:
         run: |
           python3 -m pip install -r tools/requirements.txt -r site/requirements.txt
           npm ci --prefix experiments/reader --ignore-scripts --no-audit --no-fund
-      - name: Check schemas, examples, reader boundaries and verdicts
+      - name: Check readers, reports, compiler, builder and portable skill
         run: |
-          python3 tools/test.py
+          python3 -m unittest discover -s tools -p 'test*.py'
+          python3 experiments/intent/replay.py
+          python3 tools/skill.py --zip "$RUNNER_TEMP/gsp-skill.zip"
+          unzip -tq "$RUNNER_TEMP/gsp-skill.zip"
           ruby --disable-gems tools/test.rb
       - name: Compare command-line readers with shared expectations
         run: |

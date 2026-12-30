@@ -1,4 +1,6 @@
-# Read a GSP without running it
+# Read and build a GSP
+
+To generate an app, start with [the agent skill](../docs/build.md) or the [command interface](agents.md). The commands below inspect packages and reports as data.
 
 Use a trusted checkout of these tools. Commands below start in the repository root. Keep the tools, environment and reports **outside** the input package. The readers do not generate programs, grant permissions, follow evidence links, or certify software.
 
@@ -44,7 +46,7 @@ The tool computes the [Core verdict](../rfcs/0004-verification.md) for [the Repo
 
 Both readers are local development aids. Start with a stable, externally staged, read-only directory without nested mounts. Trust its parent directories and the host. Neither reader safely stages an arbitrary download, extracts archives, protects against an active filesystem adversary or sandboxes effects. Check the [threat model](../docs/threat-model.md) before handling input from another party.
 
-Both readers limit a directory to 256 entries below the root, 16 path segments, 1 MiB per file, 8 MiB total file data and 32 nested collections per YAML document. Python also limits JSON input to 1 MiB and 32 collections. A user-specified regular artifact is hashed as a stream. Both implementations use LibYAML syntax events or nodes. The Ruby reader inventories all entries and reads referenced files. Python additionally reads every file for the package digest, so unreadable unreferenced bytes can block it. The implementations do not check whether requirement prose is correct or feasible.
+Both readers limit a directory to 256 entries below the root, 16 path segments, 1 MiB per file, 8 MiB total file data and 32 nested collections per YAML document. Python also limits report and choice JSON input to 1 MiB and 32 collections. A user-specified regular artifact is hashed as a stream. Both implementations use LibYAML syntax events or nodes. The Ruby reader inventories all entries and reads referenced files. Python additionally reads every file for the package digest, so unreadable unreferenced bytes can block it. The implementations do not check whether requirement prose is correct or feasible.
 
 | Exit | Meaning |
 | --- | --- |

@@ -8,6 +8,16 @@ A **GSP** is a directory that describes software through its observable behavior
 
 This is a proposal for an open standard. No standards body has endorsed it. [Licensing and implementation rights](LICENSING.md) await a decision by the rights holders. The project does not certify implementations.
 
+## Build with your agent
+
+> Use GSP and build me a stopwatch.
+
+Open this checkout in a coding agent that supports project skills and try that sentence. The included GSP skill turns a brief into a validated package, builds the app and checks the result. It can repair a failed build or ask you to resolve a decision that changes the product. You get the files, launch instructions and a test report.
+
+[Start with one sentence](docs/build.md) · [Replay this build](experiments/intent/README.md) · [Install the skill in another workspace](docs/build.md#one-time-setup) · [Use the command line](tools/agents.md)
+
+This optional skill uses Python and the agent you're already talking to. The same package works with other builders. Review generated files before running them.
+
 ## See what changes between builds
 
 [Line Tally](packages/line-tally/README.md) counts nonempty input lines. Feed it `B\na\nB\nb\na\nB\nc`. Its default build treats capitals separately. A second build folds ASCII capitals and drops keys seen only once. Both preserve first-seen order.
@@ -39,6 +49,7 @@ For a build exercise, give a builder just the read-only package and an empty con
 
 | If you want to… | Start here |
 | --- | --- |
+| Build, test or revise an app | [Agent guide](docs/build.md) · [Command interface](tools/agents.md) |
 | Write the smallest package | [Manifest](conformance/minimal/gsp.yaml) · [Requirement](conformance/minimal/requirements.yaml) · [Check](conformance/minimal/acceptance.yaml) |
 | Describe a product with choices | [CLI](packages/line-tally/README.md) · [Browser](packages/reading-list/README.md) · [Native macOS](packages/window-taskbar/README.md) |
 | Implement a reader | [Core](spec/0.1/README.md) · [Schemas](schemas/0.1/README.md) · [Conformance suite](conformance/README.md) |

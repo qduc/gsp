@@ -12,6 +12,11 @@ Compared with the earlier local proposals at `523d948`, this candidate adds a [C
 - Record material contradictions and gaps even when all registered checks pass. A missing check is unrun. Without a bound artifact, preserve preliminary evidence separately and mark procedures blocked or unrun.
 - The optional report profile uses `gsp-report/0.1`, a complete configuration and content digests. The old handoff fragment was illustrative. A full report needs the bindings and observations in 0007. Do not transplant earlier results to a new snapshot.
 
+### Optional agent tools
+
+- Added [a project skill](docs/build.md) and [commands](tools/agents.md) to compile natural-language briefs, answer material questions, build packages, record observations, repair failures and revise prior runs. Local delivery archives omit the private run history.
+- The skill and agent exchange are experimental. They leave the 0.1 package format and conformance rules unchanged.
+
 ### Implementation evidence
 
 - Added five [JSON Schemas](schemas/0.1/README.md), two [local readers](tools/README.md), a separate [Node probe](experiments/reader/README.md), and shared [reader, choice and verdict cases](conformance/README.md).

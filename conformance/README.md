@@ -33,11 +33,11 @@ For the second command install the [Python dependencies](../tools/README.md#insp
 ## Local regression tests
 
 ```sh
-python3 tools/test.py
+python3 -m unittest discover -s tools -p 'test*.py'
 ruby --disable-gems tools/test.rb
 ```
 
-The Python suite runs the shared reader, resolver and verdict vectors in process, checks all example configurations, report and artifact bindings, schema syntax, malformed input, filesystem boundaries, CLI behavior and the embedded intent-compiler example. The Ruby suite adds filesystem, parser and CLI regressions. Diagnostic text may differ. Filesystem tests assume a POSIX environment with links. Neither command runs a generated product.
+The Python suite runs the shared reader, resolver and verdict vectors in process, checks all example configurations, report and artifact bindings, schema syntax, malformed input, filesystem boundaries, CLI behavior and the embedded intent-compiler example. It also exercises the [agent workflow](../docs/build.md) with scripted local adapters, including a repair, restart, revision and portable handoff. It needs no model login. The Ruby suite adds filesystem, parser and CLI regressions. Diagnostic text may differ. Filesystem tests assume a POSIX environment with links. Neither command runs a generated product.
 
 Separately, after reviewing the included files and authorizing local execution, use `python3 experiments/line-tally/replay.py` with Node.js 24 and Python 3.12. See the [replay instructions](../experiments/line-tally/README.md#replay) for interpretation and limits.
 

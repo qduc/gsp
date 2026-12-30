@@ -15,7 +15,8 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ("spec", "rfcs", "docs", "packages", "conformance", "experiments", "schemas", "site", "tools")
 NAV = {
-    "Start": [("Overview", "README.md"), ("Try the tools", "tools/README.md"),
+    "Start": [("Overview", "README.md"), ("Build with an agent", "docs/build.md"),
+              ("Try the tools", "tools/README.md"),
               ("Specification", "spec/0.1/README.md")],
     "Core 0.1": [("Model", "rfcs/0000-model.md"), ("Format", "rfcs/0001-format.md"),
                  ("Requirements", "rfcs/0002-requirements.md"),
@@ -54,7 +55,7 @@ def output_path(rel):
         return rel.with_suffix(".html")
     if rel.suffix in (".yaml", ".json", ".txt", ".css"):
         return rel
-    if rel.suffix in (".py", ".rb", ".html", ".cjs"):
+    if rel.suffix in (".py", ".rb", ".html", ".cjs", ".js"):
         return Path(str(rel) + ".txt")
     raise ValueError(f"Unsupported source link {rel}")
 

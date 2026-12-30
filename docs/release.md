@@ -23,13 +23,14 @@ python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r tools/requirements.txt -r site/requirements.txt
 npm ci --prefix experiments/reader --ignore-scripts --no-audit --no-fund
-python3 tools/test.py
+python3 -m unittest discover -s tools -p 'test*.py'
 ruby --disable-gems tools/test.rb
 python3 tools/conformance.py -- python3 tools/gsp.py validate
 python3 tools/conformance.py -- ruby --disable-gems tools/check.rb
 python3 tools/conformance.py -- node experiments/reader/check.cjs
 python3 tools/site.py --check
 python3 experiments/line-tally/replay.py
+python3 experiments/intent/replay.py
 ```
 
 Run the separate [browser exercise](../experiments/reading-list/README.md) with its additional prerequisites. Record actual tool versions, skipped or blocked checks and the disposition of every difference. A limited browser run and the native macOS example do not establish cross-platform conformance. Verify that the examples still match their recorded reports. Preserve old reports and create fresh runs for changed artifacts.

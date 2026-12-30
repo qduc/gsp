@@ -1,0 +1,33 @@
+{
+  "spec": "gsp-report/0.1",
+  "package": {
+    "id": "local/stopwatch",
+    "version": "0.1.0",
+    "snapshot": "sha256:1529ce6304339cd4e340b1a56ffca0f96a9e6666744fd939d1fa1cee587a3bbf"
+  },
+  "configuration": {},
+  "target": {},
+  "environment": "Linux 6.18.64 x86_64, Python 3.12.14, Playwright 1.62.0, headless Chromium 156.0.8078.79",
+  "builder": "GSP adapter bridge",
+  "source": "sha256:7ce61b94a80422428ca1da7285dc1d121ab049df155281a9292e8b0a84f9286d",
+  "artifact": "sha256:8a7f780d6bf0ee6d9b7c19dbb95b17b312f9ab1e13adf424c315456b15e35849",
+  "run": "8ffcacce-e417-45be-a666-1e388d6415aa",
+  "checks": [
+    {
+      "id": "TEST-1",
+      "result": "pass",
+      "observation": "A fresh page displayed 00:00.00 and held it while the browser's elapsed-time clock advanced by 1,250 ms. After clicking Start and advancing the clock by 2,000 ms, the visible readout showed 00:02.00 as expected.",
+      "verifier": "GSP adapter bridge",
+      "relationship": "self"
+    },
+    {
+      "id": "TEST-2",
+      "result": "pass",
+      "observation": "Clicked Stop while the running readout showed 00:02.00. It displayed 00:02.00 immediately after stopping and still showed 00:02.00 after another 3,000 ms elapsed, as expected.",
+      "verifier": "GSP adapter bridge",
+      "relationship": "self"
+    }
+  ],
+  "findings": [],
+  "limitations": "Verified the ZIP digest and matched each extracted file byte-for-byte against the request. Exercised the extracted app in Chromium via an offline intercepted loopback origin because this environment blocks file URL navigation. The browser clock was controlled for exact elapsed-time checks."
+}
