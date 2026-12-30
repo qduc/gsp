@@ -1,9 +1,10 @@
-"""Local GSP reader, configuration resolver and report evaluator."""
+"""Inspect GSP packages, compile intent, build software and evaluate reports."""
 
 import argparse
 import json
 import sys
 
+import commands as agent_commands
 from reader import Invalid, Unsupported, read_package
 from reports import evaluate, parse_json, read_report
 
@@ -25,8 +26,13 @@ def main(argv=None):
                                  help="exit 5 if the reported required verdict is not pass")
         if name in ("inspect", "report"):
             command.add_argument("--choices", metavar="JSON", help="partial typed configuration object")
+    agent_commands.add_commands(commands)
     args = parser.parse_args(argv)
     try:
+        if args.command in agent_commands.COMMANDS:
+            result, status = agent_commands.run(args)
+            print(json.dumps(result, indent=2))
+            return status
         package = read_package(args.package)
         m = package.manifest
         if args.command == "validate":
@@ -46,6 +52,9 @@ def main(argv=None):
             result = evaluate(package, read_report(args.record), selections=selections, artifact=args.artifact)
         print(json.dumps(result, indent=2, sort_keys=True))
         return 5 if args.command == "report" and args.require_pass and result["required"] != "pass" else 0
+    except KeyboardInterrupt:
+        print("Stopped. Retained the run directory.", file=sys.stderr)
+        return 130
     except (Invalid, UnicodeError, Unsupported, OSError) as exc:
         status, code = ("unsupported", 3) if isinstance(exc, Unsupported) else (
             ("unreadable", 4) if isinstance(exc, OSError) else ("invalid", 1)

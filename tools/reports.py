@@ -23,16 +23,18 @@ def _bad_number(_):
     raise Invalid("expected a decimal integer")
 
 
-def _check_strings(value):
+def _check_strings(value, allow_blank):
     if isinstance(value, str):
-        string(value)
+        if not allow_blank or value.strip():
+            string(value)
     elif isinstance(value, (list, dict)):
         for child in value.values() if isinstance(value, dict) else value:
-            _check_strings(child)
+            _check_strings(child, allow_blank)
 
 
-def parse_json(text):
-    if len(text.encode("utf-8")) > MAX_FILE:
+def parse_json(text, *, limit=MAX_FILE, allow_blank=False):
+    """Strict report defaults. A builder exchange may carry larger, even empty, text files."""
+    if len(text.encode("utf-8")) > limit:
         raise Unsupported("JSON size limit exceeded")
     # Limit nesting before decoding. Skip quoted content and escaped characters.
     depth = 0
@@ -57,7 +59,7 @@ def parse_json(text):
                             parse_float=_bad_number, parse_constant=_bad_number)
     except json.JSONDecodeError as exc:
         raise Invalid(f"invalid JSON at line {exc.lineno}, column {exc.colno}") from exc
-    _check_strings(result)
+    _check_strings(result, allow_blank)
     return result
 
 
