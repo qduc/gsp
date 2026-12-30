@@ -56,7 +56,7 @@ Claim each separately. A profile cannot relax Core rules. Core packages need no 
 - [0007 · Report exchange](../../rfcs/0007-provenance.md) defines a JSON encoding, snapshot digest and artifact bindings. Core verification requires the information in 0004 and permits other encodings.
 - [0010 · Agent exchange](../../rfcs/0010-interoperability.md) describes the information needed for a handoff.
 
-[Composition](../../rfcs/0005-composition.md), [registry distribution](../../rfcs/0009-distribution.md) and [intent compilation](../../rfcs/0011-intent-compiler.md) remain exploratory. There is no standard archive, network protocol, generation algorithm, registry, permission vocabulary or certification program in this edition.
+[Composition](../../rfcs/0005-composition.md), [registry distribution](../../rfcs/0009-distribution.md), [intent compilation](../../rfcs/0011-intent-compiler.md) and [mutual understanding](../../rfcs/0012-mutual-understanding.md) remain exploratory. There is no standard archive, network protocol, generation algorithm, registry, permission vocabulary or certification program in this edition.
 
 ## Compatibility
 

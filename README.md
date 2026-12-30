@@ -12,7 +12,7 @@ This is a proposal for an open standard. No standards body has endorsed it. [Lic
 
 > Use GSP and build me a stopwatch.
 
-Open this checkout in a coding agent that supports project skills and try that sentence. The included GSP skill turns a brief into a validated package, builds the app and checks the result. It can repair a failed build or ask you to resolve a decision that changes the product. You get the files, launch instructions and a test report.
+Open this checkout in a coding agent that supports project skills and try that sentence. The included skill builds and checks the app. If you're unsure what you want, say **“Show me.”** You can point to one detail and let the agent handle the specification.
 
 [Start with one sentence](docs/build.md) · [Replay this build](experiments/intent/README.md) · [Install the skill in another workspace](docs/build.md#one-time-setup) · [Use the command line](tools/agents.md)
 
@@ -66,6 +66,6 @@ The [edition index](spec/0.1/README.md) defines the normative scope. RFC numbers
 | --- | --- |
 | Core | [0000 Model](rfcs/0000-model.md) · [0001 Format](rfcs/0001-format.md) · [0002 Requirements](rfcs/0002-requirements.md) · [0003 Configuration](rfcs/0003-configuration.md) · [0004 Verification](rfcs/0004-verification.md) · [0008 Trust](rfcs/0008-trust.md) |
 | Optional profiles | [0006 Lifecycle](rfcs/0006-lifecycle.md) · [0007 Reports](rfcs/0007-provenance.md) · [0010 Interoperability](rfcs/0010-interoperability.md) |
-| Exploratory | [0005 Composition](rfcs/0005-composition.md) · [0009 Distribution](rfcs/0009-distribution.md) · [0011 Intent compiler](rfcs/0011-intent-compiler.md) and [its checklist](rfcs/0011-checklist.md) |
+| Exploratory | [0005 Composition](rfcs/0005-composition.md) · [0009 Distribution](rfcs/0009-distribution.md) · [0011 Intent compiler](rfcs/0011-intent-compiler.md) and [its checklist](rfcs/0011-checklist.md) · [0012 Mutual understanding](rfcs/0012-mutual-understanding.md) |
 
 The project defines no mandatory cloud runtime, marketplace, archive format, agent protocol or natural-language compiler.

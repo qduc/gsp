@@ -26,6 +26,21 @@ python3 tools/gsp.py build packages/line-tally --choices '{"fold_ascii":true,"mi
 
 A model-only adapter gets source text for static review. It cannot pass or fail runtime checks. Use `--verifier host` for an active coding agent to perform live tests or provide a trusted verifier executable. A human-only check stays blocked or unrun. No adapter can set an independent verification claim through this interface.
 
+## Visual exploration
+
+Use `--explore` on `make`, `compile` or `revise` for a request with several plausible outcomes. The agent can also propose a preview on its own. A clear goal can proceed directly to a build.
+
+```sh
+python3 tools/gsp.py make "Something like Ticketmaster" --explore -o .gsp/play
+```
+
+Fulfill the host's compile request as usual. A `question` result can include a local `preview` path, one short `question` and `views` with labels and text alternatives. Show the comparison. Switching views is local. Keep the diagnostic list and contract details private unless asked.
+
+- For “I don't know”, run `python3 tools/gsp.py resume .gsp/play --explore` and fulfill the new request. Change what the person sees. This adds no author source.
+- For “Just the seat map” or “I'm unsure, but skip checkout”, pass those words through `resume .gsp/play --answer -` on standard input. The next request includes the latest labels and descriptions as `input.shown` and prior comparisons in `input.earlier`. The driver retains the first and seven most recent rounds in this context. Treat those descriptions as proposals. Only the person's reaction can resolve the choice.
+
+When `input.explore` is true, return a blocked compilation with a question or conflict and a top-level `preview` object. Supply a short `question` and two or three `views`, each containing `label`, `alt` and `svg`. The [offline renderer](preview.py) accepts a limited set of SVG drawing and text elements up to 48 KiB per view. It embeds them as images in a script-free page. No sketch goes into the package, builder request or delivery archive.
+
 ## Decisions, edits and delivery
 
 ```sh
@@ -42,7 +57,7 @@ Use each command only for the corresponding state. Specify external adapters aga
 | State | What to do |
 | --- | --- |
 | `needs_agent` | Fulfill the current request. A `correction` describes a rejected reply. |
-| `question` | Resolve the material choice or contradiction with `--answer`. Silence keeps it open. |
+| `question` | Use `--explore` for another example or `--answer` for an actual decision. Silence keeps it open. |
 | `choices` | Supply a replacement map of valid selections. Omitted keys use package defaults. |
 | `blocked` | The builder lacks a prerequisite. Use `--retry` after it becomes available. |
 | `compiled` | Inspect the package and private trace. Build separately or export the contract. |

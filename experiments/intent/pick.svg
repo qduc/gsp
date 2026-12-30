@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 252" font-family="sans-serif">
+  <rect width="400" height="252" fill="#21172e"/>
+  <circle cx="35" cy="32" r="13" fill="#ffcc86"/>
+  <circle cx="41" cy="27" r="12" fill="#21172e"/>
+  <path d="M44 26v8 M40 30h8 M24 12v6 M21 15h6" stroke="#ffcc86" stroke-width="1.8"/>
+  <text x="63" y="40" font-weight="700" font-size="22" fill="#fff2dc">The Midnight Garden</text>
+  <path d="M20 61H380" stroke="#594261"/>
+  <path d="M80 72H320V80Q200 110 80 80Z" fill="#775378"/>
+  <text x="200" y="86" text-anchor="middle" font-size="13" letter-spacing="2" fill="#ffffff">STAGE</text>
+  <g fill="#594261">
+    <g transform="translate(0 108)">
+      <rect x="63" width="34" height="31" rx="7"/><rect x="111" width="34" height="31" rx="7"/>
+      <rect x="159" width="34" height="31" rx="7"/><rect x="207" width="34" height="31" rx="7"/>
+      <rect x="255" width="34" height="31" rx="7"/><rect x="303" width="34" height="31" rx="7"/>
+    </g>
+    <g transform="translate(0 152)">
+      <rect x="63" width="34" height="31" rx="7"/><rect x="111" width="34" height="31" rx="7"/>
+      <rect x="159" width="34" height="31" rx="7" fill="#ffce90"/><rect x="207" width="34" height="31" rx="7" fill="#ffce90"/>
+      <rect x="255" width="34" height="31" rx="7"/><rect x="303" width="34" height="31" rx="7"/>
+    </g>
+    <g transform="translate(0 196)">
+      <rect x="63" width="34" height="31" rx="7"/><rect x="111" width="34" height="31" rx="7"/>
+      <rect x="159" width="34" height="31" rx="7"/><rect x="207" width="34" height="31" rx="7"/>
+      <rect x="255" width="34" height="31" rx="7"/><rect x="303" width="34" height="31" rx="7"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#f4dbef">
+    <text x="37" y="130">A</text><text x="37" y="174">B</text><text x="37" y="218">C</text>
+    <text x="176" y="174" fill="#21172e" font-weight="700">3</text>
+    <text x="224" y="174" fill="#21172e" font-weight="700">4</text>
+  </g>
+</svg>

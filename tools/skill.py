@@ -8,8 +8,10 @@ import stat
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+import preview
+
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ("gsp", "commands", "workflow", "intent", "artifact", "builder", "provider", "reader", "reports")
+MODULES = ("gsp", "commands", "workflow", "intent", "preview", "artifact", "builder", "provider", "reader", "reports")
 SCHEMAS = ("manifest", "requirements", "verification", "configuration", "report")
 WELCOME = """# Your GSP workspace
 
@@ -17,8 +19,8 @@ Open this folder in your coding agent and try a request.
 
 > Use GSP and build me a stopwatch.
 
-Replace the stopwatch with your idea. The agent can handle the package,
-the implementation, testing and repairs. Tell it what to change next.
+Replace the stopwatch with your idea. If you're unsure, say “Show me.”
+Open Show-me.html to see how a comparison works.
 
 If your agent needs a pointer, ask it to read .agents/skills/gsp/SKILL.md.
 It needs file and command access, Python 3.11+ and the two packages listed
@@ -32,6 +34,20 @@ PROJECT = """# Project instructions
 When the user asks to use GSP, follow the project skill at
 .agents/skills/gsp/SKILL.md from brief through delivery.
 """
+
+
+def ticket_preview():
+    """A fictional, offline example. No private run or agent is needed."""
+    sample = ROOT / "experiments/intent"
+    return preview.render({
+        "question": "How would you pick two seats?",
+        "views": [
+            {"label": "Suggest a pair", "alt": "The theater offers two seats together in the center.",
+             "svg": (sample / "suggest.svg").read_text(encoding="utf-8")},
+            {"label": "Let me pick", "alt": "I choose seats B3 and B4 on a map of the theater.",
+             "svg": (sample / "pick.svg").read_text(encoding="utf-8")},
+        ],
+    })
 
 
 def contents():
@@ -67,7 +83,8 @@ def archive(path, *, starter=False):
     prefix = "GSP/.agents/skills/gsp/" if starter else "gsp/"
     files = {prefix + name: source.read_bytes() for name, source in contents().items()}
     if starter:
-        files.update({"GSP/README.md": WELCOME.encode(), "GSP/AGENTS.md": PROJECT.encode()})
+        files.update({"GSP/README.md": WELCOME.encode(), "GSP/AGENTS.md": PROJECT.encode(),
+                      "GSP/Show-me.html": ticket_preview()})
     with TemporaryDirectory(dir=path.parent) as tmp:
         finished = Path(tmp) / "skill.zip"
         with ZipFile(finished, "x") as bundle:

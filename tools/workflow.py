@@ -12,6 +12,7 @@ from uuid import uuid4
 import artifact
 import builder
 import intent
+import preview
 import provider
 from reader import MAX_FILE, Invalid, Unsupported, identity, inventory, read_package, snapshot, string
 from reports import evaluate, file_digest, parse_json, read_report
@@ -19,6 +20,7 @@ from reports import evaluate, file_digest, parse_json, read_report
 MAX_EXCHANGE = 16 << 20
 MAX_BRIEF = 128 << 10
 MAX_CORRECTIONS = 2
+MAX_COMPARISONS = 8
 ACTIVE = ("compile", "build", "verify")
 
 
@@ -147,13 +149,13 @@ def recheck(previous_run, output):
 
 
 def start(output, *, brief=None, package=None, baseline=None, compile_only=False,
-          choices=None, attempts=3, delegation=None):
+          choices=None, attempts=3, delegation=None, explore=False):
     """Create a fresh run. Never overwrite an earlier app, package or review."""
     root = destination(output)
     state = {
         "format": "gsp-run/1", "phase": "compile", "step": 1, "attempt": 0,
         "attempts": attempts, "sources": [], "compile_only": compile_only,
-        "choices": choices if choices is not None else {}, "delegation": delegation,
+        "choices": choices if choices is not None else {}, "delegation": delegation, "explore": explore,
     }
     if delegation is not None and len(string(delegation).encode()) > MAX_BRIEF:
         raise Unsupported("delegation exceeds 128 KiB")
@@ -230,7 +232,7 @@ class Run:
                 or not 0 <= state["attempt"] <= state["attempts"] <= 5
                 or state["step"] < 1 or not isinstance(state.get("sources"), list)
                 or not isinstance(state.get("choices"), dict) or type(state.get("compile_only")) is not bool
-                or "delegation" not in state):
+                or type(state.get("explore", False)) is not bool or "delegation" not in state):
             raise Invalid("damaged run state")
         self.steps = directory(self.root / "steps")
         self.builds = directory(self.root / "builds")
@@ -253,7 +255,7 @@ class Run:
         if file_digest(path) != self.state["compilation_digest"]:
             raise Invalid("compilation record changed")
         for name, digest in self.state.get("records", {}).items():
-            if name not in ("record.json", "changes.json") or file_digest(step / name) != digest:
+            if name not in ("record.json", "changes.json", "preview.html") or file_digest(step / name) != digest:
                 raise Invalid("intent record changed")
         return load(path)
 
@@ -288,7 +290,15 @@ class Run:
         phase = state["phase"]
         if phase == "compile":
             prompt = intent.instructions()
+            # Preserve the exact request bytes for pending jobs prepared before previews.
+            if "explore" in state:
+                prompt += "\n" + preview.instructions()
             data = {"sources": state["sources"]}
+            if state.get("explore"):
+                data["explore"] = True
+                prompt += ("\nThe author is exploring. Return blocked with a preview and a Q001 "
+                           "question or E001 conflict. Make the alternatives concrete. If they "
+                           "already saw an example, change the approach. Do not emit a package.")
             if state["delegation"] is not None:
                 data["delegation"] = state["delegation"]
             if "baseline" in state:
@@ -298,6 +308,16 @@ class Run:
                            "replacements, retain superseded claims, and update affected checks.")
             if "compilation" in state:
                 data["previous"] = self.compilation()
+                data["previous"].pop("preview", None)
+            if state.get("comparisons"):
+                data["shown"] = state["comparisons"][-1]
+                if len(state["comparisons"]) > 1:
+                    data["earlier"] = state["comparisons"][:-1]
+                prompt += ("\nThe shown and earlier views are proposals. Interpret reactions using their "
+                           "round numbers, labels and descriptions. Ask if a reference cannot be resolved. "
+                           "Only the author's words can accept a choice. An example, click, silence or "
+                           "uncertainty grants no authority. Preserve any concrete corrections even "
+                           "when the author is unsure about the rest.")
         else:
             prompt = builder.instructions(phase, mode)
             data = {"contract": builder.contract(self.package, self.root / "package", state["configuration"])}
@@ -347,7 +367,27 @@ class Run:
 
     def accept_compile(self, reply, output):
         state = self.state
+        sketch = None
+        if "preview" in reply:
+            if reply.get("status") != "blocked":
+                raise Invalid("keep the preview private and blocked until the author decides")
+            sketch = reply.pop("preview")
+            prior = self.compilation().get("preview") if "compilation" in state else None
+            page = preview.render(sketch, previous=prior)
+            (output / "preview.html").write_bytes(page)
+        elif state.get("explore"):
+            raise Invalid("exploration requires a blocked reply with a visual preview")
         record = intent.compile_intent(state["sources"], reply, output, delegation=state["delegation"])
+        if sketch is not None:
+            record["preview"] = {"question": sketch["question"].strip(),
+                                 "views": [{"label": v["label"].strip(), "alt": v["alt"].strip()}
+                                           for v in sketch["views"]]}
+            history = state.get("comparisons", [])
+            number = history[-1]["round"] + 1 if history else 1
+            # Retain the first comparison and recent rounds without copying the drawings.
+            if len(history) == MAX_COMPARISONS:
+                history = history[:1] + history[2:]
+            state["comparisons"] = [*history, {"round": number, **record["preview"]}]
         save(output / "record.json", record)
         if record["status"] == "blocked":
             if all(row["code"] in ("E002", "E003", "W001") for row in record["diagnostics"]):
@@ -356,6 +396,7 @@ class Run:
         if "baseline" in state:
             diff = changes(load(self.root / "baseline.json"), reply)
             save(output / "changes.json", {"baseline": state["baseline"], **diff})
+        state.pop("comparisons", None)
         state.update(snapshot=record["snapshot"])
         if state["compile_only"]:
             return "compiled"
@@ -422,7 +463,8 @@ class Run:
         build = self.builds / f"{future['attempt']:02d}"
         destinations = {"package": self.root / "package", "bundle": build, "report.json": build / "report.json",
                         "app": self.root / "app"}
-        for name in ("response.json", "transport.json", "error.json", "record.json", "changes.json", *destinations):
+        for name in ("response.json", "transport.json", "error.json", "record.json", "changes.json",
+                     "preview.html", *destinations):
             source = pending / name
             if not os.path.lexists(source):
                 continue
@@ -455,13 +497,15 @@ class Run:
                     next_phase = self.accept_compile(reply, output)
                     state.update(compilation=state["step"], compilation_digest=file_digest(receipt))
                     state["records"] = {p.name: file_digest(p) for p in output.glob("*.json")}
+                    if (output / "preview.html").is_file():
+                        state["records"]["preview.html"] = file_digest(output / "preview.html")
                 elif phase == "build":
                     next_phase = self.accept_build(reply, actor, mode, output)
                     if next_phase == "verify":
                         state["builder_key"] = actor_key
                 else:
                     next_phase = self.accept_verify(reply, actor, mode, output, actor_key)
-            except (Invalid, Unsupported, UnicodeError) as exc:
+            except (Invalid, Unsupported, UnicodeError, preview.InvalidPreview) as exc:
                 state = previous
                 state["correction"] = str(exc)[:600]
                 save(batch / "error.json", {"error": state["correction"]})
@@ -515,7 +559,11 @@ class Run:
         if "compilation" in state and phase != "compile":
             step = self.step(state["compilation"])
             result["record"] = str(step / "record.json")
-            result["diagnostics"] = load(step / "record.json")["diagnostics"]
+            record = load(step / "record.json")
+            result["diagnostics"] = record["diagnostics"]
+            if phase == "question" and "preview" in record:
+                result["preview"] = str(step / "preview.html")
+                result.update(record["preview"])
             if "baseline" in state and "snapshot" in state:
                 result["changes"] = str(step / "changes.json")
         if "snapshot" in state:
@@ -545,7 +593,7 @@ class Run:
         return result
 
     def advance(self, *, agent="host", verifier=None, timeout=600, answer=None, choices=None,
-                reply=None, status_only=False, retry=False):
+                reply=None, status_only=False, retry=False, explore=False):
         """Drive authorized stages. A resumed run never starts a saved executable."""
         if not status_only:
             recovered = self.recover()
@@ -562,10 +610,12 @@ class Run:
                 raise Invalid("retry requires a blocked build")
             state.pop("reason", None)
             self.commit("build")
-        if answer is not None:
+        if answer is not None or explore:
             if state["phase"] != "question":
-                raise Invalid("an answer requires a pending compiler question")
-            add_source(state, answer)
+                raise Invalid("an answer or exploration requires a pending compiler question")
+            state["explore"] = explore
+            if not explore:
+                add_source(state, answer)
             self.commit("compile")
         if choices is not None:
             if state["phase"] != "choices" or not isinstance(choices, dict):

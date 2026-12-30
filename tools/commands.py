@@ -31,6 +31,7 @@ def add_commands(commands):
             continue
         if name in ("compile", "make", "revise"):
             command.add_argument("brief", help="author request or change, or - to read stdin")
+            command.add_argument("--explore", action="store_true", help="show visual directions before committing to a contract")
             command.add_argument("--delegate", help="explicit scope of author-delegated product decisions")
         if name == "build":
             command.add_argument("package", type=Path, help="read-only GSP package")
@@ -38,6 +39,7 @@ def add_commands(commands):
             command.add_argument("--compile-only", action="store_true", help="stop for review before building")
         if name == "resume":
             inputs = command.add_mutually_exclusive_group()
+            inputs.add_argument("--explore", action="store_true", help="show another example without recording an answer")
             inputs.add_argument("--reply", help="host reply JSON file or - for stdin, defaults to the current step's reply.json")
             inputs.add_argument("--retry", action="store_true", help="retry a blocked build after resolving its prerequisite")
             inputs.add_argument("--answer", help="answer a compiler question, or - for stdin")
@@ -87,11 +89,12 @@ def run(args):
             reply = stdin(MAX_EXCHANGE) if args.reply == "-" else read_bytes(Path(args.reply))
         with writing(args.run):
             return Run(args.run).advance(**options, reply=reply, answer=message(args.answer),
-                                         choices=choices, retry=args.retry)
+                                         choices=choices, retry=args.retry, explore=args.explore)
     job = start(
         args.output, package=getattr(args, "package", None), brief=message(getattr(args, "brief", None)),
         baseline=getattr(args, "run", None), compile_only=name == "compile" or getattr(args, "compile_only", False),
         choices=choices, attempts=getattr(args, "attempts", 3), delegation=getattr(args, "delegate", None),
+        explore=getattr(args, "explore", False),
     )
     with writing(job.root):
         return job.advance(**options)

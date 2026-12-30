@@ -12,6 +12,8 @@ from urllib.parse import unquote, urlsplit
 
 from markdown_it import MarkdownIt
 
+from skill import ticket_preview
+
 ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ("spec", "rfcs", "docs", "packages", "conformance", "experiments", "schemas", "site", "tools")
 NAV = {
@@ -213,6 +215,7 @@ def build(dst):
     (dst / "site/style.css").write_bytes((ROOT / "site/style.css").read_bytes())
     home = (ROOT / "site/home.html").read_text(encoding="utf-8")
     (dst / "index.html").write_text(frame("Generative Software Package", "", home, revision), encoding="utf-8")
+    (dst / "show-me.html").write_bytes(ticket_preview())
     for path in documents():
         render(path, dst, revision)
     verify(dst)

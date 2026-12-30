@@ -30,6 +30,10 @@ The test routes three local files into a disposable offline browser context, con
 
 ## Other trials
 
+In a simulated conversation a fresh agent received “Use GSP and build me something like Ticketmaster.” It showed event discovery and seat selection. After “I don't know” it compared a suggested pair with choosing two seats on a map. Neither step emitted a contract. The next reply narrowed the product to a school play, two adjacent seats and undo, with no sign-in, payment or real reservations. The resulting offline chart passed six self-checks in Chromium. Replaying the responses through a fresh starter produced the same app bytes.
+
+The [starter](../../docs/build.md#one-time-setup) includes an illustrative version of that comparison in `Show-me.html`. Its two sketches use fictional data. The private run is excluded.
+
 We also installed the project skill in fresh workspaces. A CSV totals program passed four required checks, including late invalid rows producing no partial output. After a request for a top-N option, its revised version passed eight checks and nine default-mode comparisons against the original. A packing planner passed four of six checks. Browser policy blocked both direct-file procedures. Its corresponding offline loopback checks, including persistence across restarts, succeeded separately.
 
 A first compiler trial repeated “active window” without resolving the sibling-window case. We added guidance to compare plausible interpretations against concrete examples. A fresh trial asked which window should minimize and emitted the package after receiving the answer. A separate incompatible layout brief produced a 3,900-point minimum against a 1,440-point row, then compiled after the author allowed multiple rows. These trials illustrate why valid structure alone cannot establish that a model understood the request. Only the stopwatch recording is included for replay here.

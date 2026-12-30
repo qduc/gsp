@@ -15,6 +15,7 @@ Compared with the earlier local proposals at `523d948`, this candidate adds a [C
 ### Optional agent tools
 
 - Added [a project skill](docs/build.md) and [commands](tools/agents.md) to compile natural-language briefs, answer material questions, build packages, record observations, repair failures and revise prior runs. Local delivery archives omit the private run history.
+- Added [visual exploration](rfcs/0012-mutual-understanding.md) for unclear requests. Authors can switch between sketches and ask to see another example without committing to a choice.
 - The skill and agent exchange are experimental. They leave the 0.1 package format and conformance rules unchanged.
 
 ### Implementation evidence

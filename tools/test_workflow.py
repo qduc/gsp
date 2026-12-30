@@ -12,10 +12,11 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 import gsp
+import intent
 import skill
 from reader import Invalid, inventory, read_package
 from reports import read_report
-from workflow import changes, encode, start, writing
+from workflow import MAX_COMPARISONS, changes, encode, start, writing
 
 ROOT = Path(__file__).resolve().parents[1]
 BRIEF = "Give my page the title Miso."
@@ -47,6 +48,16 @@ def blocked():
                          "message": "What title should the page have?", "consequence": "It changes the title.",
                          "resolution": "Choose a title."}],
     }
+
+
+def visual_question():
+    def view(label, x):
+        return {"label": label, "alt": f"Miso with a {label.lower()} title",
+                "svg": ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180">'
+                        f'<text x="{x}" y="90" fill="#123456">Miso</text></svg>')}
+
+    return {**blocked(), "preview": {"question": "Which title placement looks right?",
+                                     "views": [view("Left", 40), view("Centered", 200)]}}
 
 
 def files(text=TEXT):
@@ -159,6 +170,119 @@ print(json.dumps(result))
         self.assertEqual(result["checks"], {"TEST-1": "pass"})
         self.assertEqual(read_report(result["report"])["checks"][0]["relationship"], "self")
         self.assertTrue(Path(question["record"]).exists())
+
+    def test_unsure_can_explore_again_without_supplying_authority(self):
+        first = self.command("make", BRIEF, "-o", self.root)
+        self.resume(first, blocked(), code=6)
+        explore = self.command("resume", self.root, "--explore")
+        self.assertTrue(read(explore["request"])["input"]["explore"])
+        result = self.resume(explore, visual_question(), code=6)
+        self.assertEqual(result["status"], "question")
+        self.assertEqual(len(read(self.root / "state.json")["sources"]), 1)
+        self.assertEqual(result["question"], "Which title placement looks right?")
+        self.assertTrue(Path(result["preview"]).is_file())
+        self.assertNotIn("svg", result["views"][0])
+        self.assertEqual(self.command("status", self.root), result)
+        self.assertEqual(self.command("resume", self.root, code=6), result)
+        self.command("export", self.root, code=1)
+        self.assertFalse((self.root / "package").exists())
+
+        other = self.command("resume", self.root, "--explore")
+        data = read(other["request"])["input"]
+        self.assertEqual(len(data["sources"]), 1)
+        self.assertEqual(data["shown"]["views"][0]["label"], "Left")
+        self.assertNotIn("preview", data["previous"])
+        self.assertNotIn("<svg", json.dumps(data))
+        repeated = self.resume(other, visual_question())
+        self.assertIn("different example", repeated["correction"])
+        revised = visual_question()
+        revised["preview"]["views"][0].update(label="Right", alt="Right-aligned Miso")
+        revised["preview"]["views"][0]["svg"] = revised["preview"]["views"][0]["svg"].replace('x="40"', 'x="360"')
+        shown = self.resume(repeated, revised, code=6)
+        self.assertNotEqual(shown["preview"], result["preview"])
+        self.assertTrue(Path(result["preview"]).is_file())
+
+        followup = self.command("resume", self.root, "--answer", "Keep Miso, placement is up to you.")
+        data = read(followup["request"])["input"]
+        self.assertEqual([s["id"] for s in data["sources"]], ["B1", "A1"])
+        self.assertEqual(data["earlier"][0]["views"][0]["label"], "Left")
+        self.assertEqual(data["shown"]["views"][0]["label"], "Right")
+        self.assertNotIn("<svg", json.dumps(data))
+        self.assertNotIn("explore", data)
+        self.assertNotIn("preview", followup)
+        document = translation()
+        document["claims"][0]["basis"] = {"id": "A1", "quote": "Keep Miso"}
+        build = self.resume(followup, document)
+        self.assertEqual(build["stage"], "build")
+        self.assertTrue({"shown", "earlier"}.isdisjoint(read(build["request"])["input"]))
+        self.assertNotIn("comparisons", read(self.root / "state.json"))
+        self.assertNotIn("Right-aligned", Path(build["request"]).read_text())
+        verification = self.resume(build, files())
+        delivered = self.resume(verification, evidence(verification))
+        self.assertEqual(delivered["required"], "pass")
+        export = self.command("export", self.root)
+        with ZipFile(export["delivery"]) as archive:
+            self.assertFalse(any("preview" in k for k in archive.namelist()))
+            for name in archive.namelist():
+                self.assertNotIn(b"Right-aligned", archive.read(name))
+
+    def test_bounded_comparison_history_preserves_first_round_and_latest_reaction(self):
+        step = self.command("compile", BRIEF, "--explore", "-o", self.root)
+        for number in range(1, MAX_COMPARISONS + 3):
+            if number > 1:
+                step = self.command("resume", self.root, "--explore")
+            reply = visual_question()
+            view = reply["preview"]["views"][0]
+            view["svg"] = view["svg"].replace('x="40"', f'x="{number}"')
+            self.resume(step, reply, code=6)
+        answer = "I don't know, but keep the second one from the first pair."
+        step = self.command("resume", self.root, "--answer", answer)
+        data = read(step["request"])["input"]
+        self.assertEqual(data["sources"][-1], {"id": "A1", "text": answer})
+        self.assertEqual(len(data["earlier"]), MAX_COMPARISONS - 1)
+        self.assertEqual([d["round"] for d in data["earlier"]], [1, *range(4, MAX_COMPARISONS + 2)])
+        self.assertEqual(data["shown"]["round"], MAX_COMPARISONS + 2)
+        self.assertNotIn("<svg", json.dumps(data))
+
+    def test_older_unanswered_request_keeps_its_original_instructions_and_drift_checks(self):
+        step = self.command("make", BRIEF, "-o", self.root)
+        state = read(self.root / "state.json")
+        del state["explore"]
+        (self.root / "state.json").write_bytes(encode(state))
+        request = Path(step["request"])
+        legacy = {**read(request), "instructions": intent.instructions()}
+        request.write_bytes(encode(legacy))
+        self.assertEqual(self.command("resume", self.root), step)
+        request.write_bytes(encode({**legacy, "instructions": "changed"}))
+        self.command("resume", self.root, code=1)
+        request.write_bytes(encode(legacy))
+        self.resume(step, blocked(), code=6)
+        new = self.command("resume", self.root, "--explore")
+        self.assertTrue(read(new["request"])["input"]["explore"])
+        self.resume(new, visual_question(), code=6)
+
+    def test_exploration_cannot_skip_a_decision_or_publish_a_malformed_view(self):
+        result = self.command("compile", BRIEF, "--explore", "-o", self.root)
+        bad = visual_question()
+        bad["preview"]["views"] = []
+        for response in (translation(), blocked(), bad, {**translation(), "preview": visual_question()["preview"]}):
+            result = self.resume(result, response)
+            self.assertEqual(result["stage"], "compile")
+            self.assertIn("correction", result)
+            self.assertFalse((self.root / "package").exists())
+            self.assertFalse(list(self.root.rglob("preview.html")))
+        shown = self.resume(result, visual_question(), code=6)
+        Path(shown["preview"]).write_text("modified")
+        self.command("resume", self.root, "--answer", "Left", code=1)
+
+    def test_adapter_can_show_a_preview_proactively_without_new_protocol_stages(self):
+        command = self.adapter(f"print(json.dumps({visual_question()!r}))")
+        result = self.command("make", BRIEF, "-o", self.root, "--agent", command, code=6)
+        self.assertEqual(result["status"], "question")
+        self.assertEqual(len(result["views"]), 2)
+        self.assertTrue(Path(result["preview"]).exists())
+        self.assertFalse((self.root / "package").exists())
+        self.assertFalse(any((self.root / "builds").iterdir()))
 
     def test_checks_fail_closed_and_retain_each_failed_reply(self):
         step = self.build(method="human")
@@ -284,6 +408,39 @@ print(json.dumps({evidence(step)!r}))
         self.assertEqual((self.base / "new" / data["directory"] / "app/index.html").read_text(), TEXT)
         self.assertNotIn("report", result)
         self.assertNotIn("checks", data["original"])
+        self.assertEqual(self.command("status", self.root), first)
+
+    def test_exploring_a_revision_preserves_its_baseline_through_an_interruption(self):
+        step = self.build()
+        first = self.resume(step, evidence(step))
+        self.command("resume", self.root, "--explore", code=1)
+        revision = self.base / "new"
+        question = self.command("revise", self.root, "Show me options.", "--explore", "-o", revision)
+        reply = visual_question()
+        prompt = {"id": "C2", "source": {"id": "A1", "quote": "Show me options."},
+                  "origin": "explicit", "decision": "accepted", "text": "Compare alternatives.",
+                  "reason": "A request to see an example.", "outputs": []}
+        reply["claims"].append(prompt)
+        rename = Path.rename
+
+        def interrupt(path, target):
+            if path.parent.name == ".pending" and path.name == "preview.html":
+                raise KeyboardInterrupt()
+            return rename(path, target)
+
+        with patch.object(Path, "rename", interrupt):
+            self.resume(question, reply, code=130)
+        restored = self.command("resume", revision, code=6)
+        self.assertTrue(Path(restored["preview"]).is_file())
+        self.assertFalse((revision / "package").exists())
+        decision = self.command("resume", revision, "--answer", "Keep Miso.")
+        self.assertEqual(read(decision["request"])["input"]["baseline"], translation())
+        accepted = translation()
+        accepted["claims"].append(prompt)
+        accepted["claims"][0]["basis"] = {"id": "A2", "quote": "Keep Miso."}
+        build = self.resume(decision, accepted)
+        self.assertEqual(read(build["changes"])["baseline"], first["snapshot"])
+        self.assertEqual(read(build["request"])["input"]["original"]["artifact"], first["digest"])
         self.assertEqual(self.command("status", self.root), first)
 
     def test_optional_failure_does_not_trigger_regression(self):
@@ -413,6 +570,10 @@ print(json.dumps({evidence(step)!r}))
         workspace = self.base / "GSP"
         self.assertIn(".agents/skills/gsp/SKILL.md", (workspace / "AGENTS.md").read_text())
         self.assertIn("Use GSP", (workspace / "README.md").read_text())
+        comparison = (workspace / "Show-me.html").read_bytes()
+        self.assertEqual(comparison, skill.ticket_preview())
+        self.assertEqual(comparison.count(b"data:image/svg+xml;base64,"), 2)
+        self.assertNotIn(b"<script", comparison)
         tool = workspace / ".agents/skills/gsp/tools/gsp.py"
         proc = subprocess.run([sys.executable, str(tool), "make", BRIEF], cwd=workspace,
                               capture_output=True, check=True)
